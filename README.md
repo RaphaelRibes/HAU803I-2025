@@ -2,3 +2,12 @@
 
 démo du prof pour l'UE HAU803I (devops)
 
+## Premiers pas avec git
+
+Les commandes de base de git sont:
+- `git status`
+- `git log`
+- `git add`
+- `git rm`
+- `git commit`
+
