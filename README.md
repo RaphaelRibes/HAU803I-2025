@@ -9,5 +9,10 @@ Les commandes de base de git sont:
 - `git log`
 - `git add`
 - `git rm`
+- `git diff`
+- `git remote -vv`
 - `git commit`
+- `git push`
+- `git pull`
+
 
