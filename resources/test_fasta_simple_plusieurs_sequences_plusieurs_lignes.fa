@@ -1,0 +1,7 @@
+> sequence 1 (2 lignes, 10 caractères par ligne)
+AACCGGTTAA
+CCGGTTAACC
+> sequence 2 (3 lignes, 10 caractères pour les deux premières, 5 caractères pour la dernière)
+CCGGTTAACC
+GGTTAACCGG
+CCTTA
