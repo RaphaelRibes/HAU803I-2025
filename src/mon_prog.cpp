@@ -1,9 +1,15 @@
 #include <iostream>
 #include <fstream>
+#include <limits>
 
 #include "sequence_biologique.h"
 
 using namespace std;
+
+void parseError(string fname, size_t ligne, size_t colonne, char c) {
+  cerr << "Avertissement: fichier '" << fname << "' mal formé." << endl
+       << "Le caractère '" << c << "' a été trouvé à la ligne " << (ligne + 1) << " et à la colonne " << (colonne + 1) << " mais n'était pas attendu." << endl;
+}
 
 void lireFichier(string f) {
   ifstream ifs(f);
@@ -12,13 +18,72 @@ void lireFichier(string f) {
     size_t ligne, colonne;
     ligne = colonne = 0;
 
+    bool nouvelle_sequence = true;
+    SequenceBiologique sb;
     while (ifs) {
-      int c = ifs.get();
+      int c = ifs.peek();
       if (c != -1) { // -1 <=> fin de fichier
-        cout << "Le caractère à la colonne " << colonne
-             << " de la ligne " << ligne
-             << " avec le code " << c << " a été lu,"
-             << " il correspond au caractère '" << (char) c << "'" << endl;
+        
+        // cout << "Le caractère à la colonne " << colonne
+        //      << " de la ligne " << ligne
+        //      << " avec le code " << c << " a été lu,"
+        //      << " il correspond au caractère '" << (char) c << "'" << endl;
+        if (nouvelle_sequence) {
+          c = ifs.get();
+          if (c > 32) { // Donc caractère visible
+            if (colonne == 0) {
+              if ((c == '>') || (c == ';')) {
+                nouvelle_sequence = false;
+                string d;
+                getline(ifs, d);
+                sb.setDescription(d);
+              } else {
+                parseError(f, ligne, colonne, c);
+              }
+            } else { // Le caractère n'est pas en début de ligne
+              parseError(f, ligne, colonne, c);
+            }
+          }
+        } else {
+          if ((colonne == 0)
+              && ((c == '>') || (c == ';'))) {
+            // Nouvelle séquence
+            nouvelle_sequence = true;
+          } else {
+            // Séquence en cours
+            c = ifs.get();
+            switch (c) {
+            case ';':
+              // Commentaire jusqu'à la fin de ka ligne
+              ifs.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+              break;
+            case 'a':
+            case 'c':
+            case 'g':
+            case 't':
+            case 'u':
+              c = toupper(c);
+            case 'A':
+            case 'C':
+            case 'G':
+            case 'T':
+            case 'U':
+              {
+                string s = sb.getSequence();
+                s += c;
+                sb.setSequence(s);
+              }
+              break;
+            case ' ':
+            case '\t':
+            case '\n':
+              break;
+            default:
+              parseError(f, ligne, colonne, c);
+            }
+          }
+        }
+
         if (c == 10) { // 10 <=> '\n'
           ++ligne;
           colonne = 0;
