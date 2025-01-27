@@ -40,4 +40,6 @@ class SequenceBiologique {
   void setType(Type t);
   Type getType();
 
+  void clear();
+  
 };

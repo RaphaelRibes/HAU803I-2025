@@ -49,6 +49,7 @@ void lireFichier(string f) {
               && ((c == '>') || (c == ';'))) {
             // Nouvelle séquence
             nouvelle_sequence = true;
+            sb.clear();
           } else {
             // Séquence en cours
             c = ifs.get();
