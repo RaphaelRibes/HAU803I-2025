@@ -1,4 +1,5 @@
 #include <iostream>
+#include <fstream>
 
 #include "sequence_biologique.h"
 
@@ -18,8 +19,13 @@ int main(int argc, char *argv[]) {
   }
 
   for (int i = 1; i < argc; ++i) {
-    cout << "- '" << argv[i] << "'"
-         << endl;
+    ifstream ifs(argv[i]);
+    if (ifs) {
+      cerr << "Fichier '" << argv[i] << "' correctement ouvert." << endl;
+      ifs.close();
+    } else {
+      cerr << "Fichier '" << argv[i] << "' n'a pas pu être ouvert correctement." << endl;
+    }
   }
 
   cout << "That's All, Folks" << endl;
