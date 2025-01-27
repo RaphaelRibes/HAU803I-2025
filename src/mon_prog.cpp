@@ -5,6 +5,16 @@
 
 using namespace std;
 
+void lireFichier(string f) {
+  ifstream ifs(f);
+  if (ifs) {
+    cerr << "Fichier '" << f << "' correctement ouvert." << endl;
+    ifs.close();
+  } else {
+    cerr << "Fichier '" << f << "' n'a pas pu être ouvert correctement." << endl;
+  }
+}
+
 void usage(string progname) {
   cerr << "Usage: " << progname
        << " <fichier> [ <fichier> ...]"
@@ -19,13 +29,7 @@ int main(int argc, char *argv[]) {
   }
 
   for (int i = 1; i < argc; ++i) {
-    ifstream ifs(argv[i]);
-    if (ifs) {
-      cerr << "Fichier '" << argv[i] << "' correctement ouvert." << endl;
-      ifs.close();
-    } else {
-      cerr << "Fichier '" << argv[i] << "' n'a pas pu être ouvert correctement." << endl;
-    }
+    lireFichier(argv[i]);
   }
 
   cout << "That's All, Folks" << endl;
