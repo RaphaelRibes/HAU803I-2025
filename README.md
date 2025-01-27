@@ -56,5 +56,5 @@ Les commandes de base de git sont:
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⠃⠀⠀⠀⠀⠀⠀⠀
 
 Meilleur language : C# puis C++, python a la poubelle
-🦀 > C/C++ > 🐍 >>>>>>>>>>>>>> le langage chelou a Loik
+🦀 > C/C++ > 🐍 > nop
 
