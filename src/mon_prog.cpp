@@ -1,17 +1,25 @@
 #include <iostream>
 
+#include "sequence_biologique.h"
+
 using namespace std;
+
+void usage(string progname) {
+  cerr << "Usage: " << progname
+       << " <fichier> [ <fichier> ...]"
+       << endl;
+}
 
 int main(int argc, char *argv[]) {
 
-  cout << "Vous avez entré " << argc
-       << " arguments :" << endl;
+  if (argc <= 1) {
+    usage(argv[0]);
+    return 1;
+  }
 
-  int i = 0;
-  while (i < argc) {
+  for (int i = 1; i < argc; ++i) {
     cout << "- '" << argv[i] << "'"
          << endl;
-    i++;
   }
 
   cout << "That's All, Folks" << endl;
