@@ -1,0 +1,4 @@
+Ajouter une implémentation de `SequenceBiologique`
+Vérifier (corriger) le code permettant de lire un fichier Fasta.
+Passer le code de lecture du fichier Fasta sous forme de classe.
+Adapter la classe pour la lecture des fichiers Fastq.
