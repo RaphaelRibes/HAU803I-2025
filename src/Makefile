@@ -4,11 +4,12 @@ all: mon_prog
 
 .PHONY: clean
 
-mon_prog.o: mon_prog.cpp sequence_biologique.h
+.cpp.o:
 	$(CXX) $< -c
 
+mon_prog.o: mon_prog.cpp sequence_biologique.h
+
 sequence_biologique.o: sequence_biologique.cpp sequence_biologique.h
-	$(CXX) $< -c
 
 mon_prog: mon_prog.o sequence_biologique.o
 	$(CXX) $^ -o $@
