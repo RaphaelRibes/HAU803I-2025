@@ -1,8 +1,14 @@
 CXX = g++
 
-all: mon_prog
+PROG = mon_prog
+
+SOURCES = mon_prog.cpp sequence_biologique.cpp
+OBJECTS = $(SOURCES:.cpp=.o)
+
+all: $(PROG)
 
 .PHONY: clean
+.SUFFIXES: .h .cpp .o
 
 .cpp.o:
 	$(CXX) $< -c
@@ -11,10 +17,10 @@ mon_prog.o: mon_prog.cpp sequence_biologique.h
 
 sequence_biologique.o: sequence_biologique.cpp sequence_biologique.h
 
-mon_prog: mon_prog.o sequence_biologique.o
+$(PROG): $(OBJECTS)
 	$(CXX) $^ -o $@
 
 clean:
-	rm -f mon_prog.o sequence_biologique.o
-	rm -f mon_prog
+	rm -f $(OBJECTS)
+	rm -f $(PROG)
 	rm -f *~
