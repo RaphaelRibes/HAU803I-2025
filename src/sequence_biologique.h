@@ -43,3 +43,7 @@ class SequenceBiologique {
   void clear();
   
 };
+
+// Local Variables:
+// mode: c++
+// End:
