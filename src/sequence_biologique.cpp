@@ -3,15 +3,31 @@
 using namespace std;
 
 SequenceBiologique::SequenceBiologique() {
+  _description = "";
+  _sequence = "";
+  _quality = "";
+  _type = UNKNOWN;
 }
 
 SequenceBiologique::SequenceBiologique(string d) {
+  _description = d;
+  _sequence = "";
+  _quality = "";
+  _type = UNKNOWN;
 }
 
 SequenceBiologique::SequenceBiologique(string d, string s) {
+  _description = d;
+  _sequence = s;
+  _quality = "";
+  _type = UNKNOWN;
 }
 
 SequenceBiologique::SequenceBiologique(string d, string s, string q) {
+  _description = d;
+  _sequence = s;
+  _quality = q;
+  _type = UNKNOWN;
 }
 
 void SequenceBiologique::setDescription(string d) {
