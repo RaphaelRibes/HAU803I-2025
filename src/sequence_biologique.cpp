@@ -1,30 +1,32 @@
 #include "sequence_biologique.h"
-  
+
+using namespace std;
+
 SequenceBiologique::SequenceBiologique() {
 }
 
-SequenceBiologique::SequenceBiologique(std::string d) {
+SequenceBiologique::SequenceBiologique(string d) {
 }
 
-SequenceBiologique::SequenceBiologique(std::string d, std::string s) {
+SequenceBiologique::SequenceBiologique(string d, string s) {
 }
 
-SequenceBiologique::SequenceBiologique(std::string d, std::string s, std::string q) {
+SequenceBiologique::SequenceBiologique(string d, string s, string q) {
 }
 
-void SequenceBiologique::setDescription(std::string d) {
+void SequenceBiologique::setDescription(string d) {
 }
 
-std::string SequenceBiologique::getDescription() {
+string SequenceBiologique::getDescription() {
 }
 
-void SequenceBiologique::setSequence(std::string s) {
+void SequenceBiologique::setSequence(string s) {
 }
 
-std::string SequenceBiologique::getSequence() {
+string SequenceBiologique::getSequence() {
 }
 
-void SequenceBiologique::setQuality(std::string q) {
+void SequenceBiologique::setQuality(string q) {
 }
 
 double SequenceBiologique::getQuality(size_t p) {
