@@ -1,0 +1,357 @@
+2025-01-28  DoccY <alban.mancheron@lirmm.fr>
+
+	* .gitignore:
+	Ne pas suivre les fichiers de backup.
+	
+	
+2025-01-28  DoccY <alban.mancheron@lirmm.fr>
+
+	* TODO:
+	Miseç jour de la liste des choses à faire.
+	
+	
+2025-01-28  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/Makefile:
+	Réécriture des règles de production du `Makefile` en utilisant des variables afin de le rendre le plus générique possible.
+	
+	
+2025-01-28  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/Makefile:
+	La règle `.SUFFIXES` permet de déclarer les extensions de fichier à partir desquelles nous pouvons travailler.
+	La cible `.cpp.o` décrit la règle de production d'un fichier `.o` à partir d'un fichier `.cpp`.
+	
+	Ainsi il suffit "juste" de déclarer les dépendances pour chaque ficheir `.o`.
+	
+	
+2025-01-28  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/Makefile:
+	Il est possible d'utliser les variables génériques du Makefile pour écrire les règles de production.
+	Ça ne change rien, mais cela va permettre de créer des règles génériques de prodution (ce sera le prochain commit).
+	
+	
+2025-01-28  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/Makefile:
+	En réalité, le fichier `mon_prog.o` doit être recréé dès lors que le fichier `mon_prog.cpp` ou le fichier `sequence_bilogiqueh` est modifié.
+	Il faut donc inclure la dépendance avec ce dernier fichier dans le `Makefile`.
+	Il en va de même pour les dépendances de `sequence_biologique.o`.
+	
+	UNn moyen simple de "calculer" les dépendances est d'utiliser l'option `-MM` du compilateur `g++`:
+	```ssh
+	$ g++ -MM *.cpp
+	mon_prog.o: mon_prog.cpp sequence_biologique.h
+	sequence_biologique.o: sequence_biologique.cpp sequence_biologique.h
+	```
+	
+	
+2025-01-28  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/Makefile:
+	Plutôt que de préciser à chaque commande d'utiliser exclusivement le
+	compilateur `g++`, nous définissons une variable `CXX`, qui par défaut est
+	initialisée à `g++`.
+	Ainsi, si nous souhaitons utiliser un autre compilateur (par exemple
+	`clang++`), il suffit de le spécifier lors de l'invocation de `make`:
+	```sh
+	$ make clean
+	rm -f mon_prog.o sequence_biologique.o
+	rm -f mon_prog
+	rm -f *~
+	$ make CXX=clang++
+	clang++ mon_prog.cpp -c
+	clang++ sequence_biologique.cpp -c
+	clang++ mon_prog.o sequence_biologique.o -o mon_prog
+	```
+	
+	
+2025-01-28  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/Makefile:
+	Jusqu'alors, à la moindre modification, nous devions tout recompiler (les deux
+	fichiers sources) poru rpoduire l'exécutable.
+	Il est possible de compiler séparément chacun d'entre eux (pour former un
+	binaire d'extension `.o`) puis de le lier ensemble pour former l'exécutable.
+	
+	Ainsi pour compiler seulement le fichier `mon_prog.cpp` et produire le fichier
+	`mon_prog.o`, il suffit d'exécuter:
+	```sh
+	g++ mon_prog.cpp -c
+	```
+	
+	De mème pour obtenir `sequence_biologique.o` à partir de
+	`sequence_biologique.cpp`, il suffit d'exécuter:
+	```sh
+	g++ sequence_biologique.cpp -c`
+	```
+	
+	Pour lier les deux fichiers binaires et produire l'exécutable `mon_prog`, il
+	suffit alors d'exécuter:
+	```sh
+	g++ mon_prog.o sequence_biologique.o -o mon_prog`
+	```
+	
+	C'est exactement ce que cette modification du `Makefile` propose.
+	
+	L'avantage, c'est que si nous modifions seulement `mon_prog.cpp`, lorsque nous
+	invoquons la commande `make`, seul le fichier `mon_prog.o` est reconstruit,
+	puis cela induit une nouvelle édition des liens pour fabriquer l'excutable
+	`mon_prog`.
+	
+	
+2025-01-28  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/mon_prog.cpp:
+	Affichage de la séquence losque sa construvtion est achevée.
+	Correction du calcul des numéros de ligne et de colonne selon le traitement effectué.
+	
+	
+2025-01-28  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/mon_prog.cpp:
+	Changement de permissions du chier (qui n'a pas à avoir de droits en écriture).
+	C'était un reliquat d'une fausse bonne idée vue lors de la première séance de
+	programmation.
+	
+	
+2025-01-28  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/mon_prog.cpp:
+	Modification d'une type dans un commentaire.
+	
+	
+2025-01-28  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/sequence_biologique.cpp:
+	Correction d'une erreur classique de débutant (oubli de l'incrémentation de
+	la variable de parcours) dans la vérification du type de séquence.
+	
+	
+2025-01-28  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/Makefile:
+	Mise à jour du makefile pour compiler le programme.
+	
+	
+2025-01-28  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/sequence_biologique.cpp, src/sequence_biologique.h:
+	Renommage de la méthode `getQuality()` en `getProbabilityOfError()` dans la
+	classe `SequenceBiologique`, puisqu'elle ne renvoie pas la qualité, mais une
+	probabilité.
+	
+	Ajout du calcul de la probabilité à partir du score Q_{Sanger} (Q_{Phred}).
+	
+	
+2025-01-28  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/sequence_biologique.cpp:
+	Ajout de la vérification/détection du type de séquence biologique.
+	
+	Pour cela, nous avons défini des fonctions cachées dans l'implémentation de la
+	classe.
+	Ces fonctions ne sont rattachées à aucune classe (ce ne sont pas des méthodes).
+	
+	Comme nous affichons un message en cas d'incompatibilité de type, nous avons
+	également inclus le fichier d'entête `iostream` (qui définit entre autres
+	l'objet `std::cerr`) dans le fichier d'implémentation.
+	Il aurait été inopportun d'inclure ce fichier dans le fichier d'entête
+	`sequence_biologique.h` puisque nous n'en avons pas besoin au niveau de la
+	déclaration de la classe `SequenceBiologique`.
+	
+	
+2025-01-28  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/sequence_biologique.cpp:
+	Implémentations rudimentaires des méthodes.
+	
+	
+2025-01-28  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/sequence_biologique.cpp:
+	Ajout des différentes implémentation des constructeurs.
+	
+	
+2025-01-28  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/sequence_biologique.cpp:
+	Plutôt que de préfixer les éléments de l'espace de nom `std` par `std::`,
+	dans l'implémentation de la classe, nous pouvons utiliser la directive
+	`using namespace std;` qui signifie littéralement que nous allons utiliser
+	l'espace de nom std dans ce fichier. Donc si une méthode, une fonction, une
+	classe, ..., n'existe pas dans, nous indiquons au compilateur qu'il doit
+	également aller regarder dans cet espace de nom.
+	
+	
+2025-01-28  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/sequence_biologique.cpp:
+	Le type `Type` n'existe pas, c'est le type `Type` de la classe
+	`SequenceBiologique` (noté `SequenceBiologique::Type`) qui existe.
+	
+	
+2025-01-28  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/sequence_biologique.cpp:
+	Comme vu en cours/TD/TP, la définition d'une classe C++ se fait à travers un
+	fichier d'extension `.h`, `.hpp`, `.hh`, `.H`, `.h++` ou encore `.hxx`.
+	
+	De la même manière, l'implémentation d'une classe se fait généralement à
+	travers un (ou plusieurs s'il y a beaucoup de choses à définir) fichiers
+	d'extension `.cpp`, `.C`, `.cc`, `.c++`, `.cxx`.
+	
+	Pour implémenter la classe définie dans le fichier `sequence_biologique.h`,
+	nous écrivons donc un seul fichier qui commence par l'inclusion du fichier
+	qui déclare la classe puis nous définissons chacune des méthodes.
+	
+	Par exemple, pour définir la méthode `clear()` de la classe
+	`SequenceBiologique` qui ne prend aucun paramètres et qui ne renvoie rien,
+	il suffit d'écrire:
+	```C++
+	void SequenceBiologique::clear() {
+	  // Le code de la méthode clear()
+	}
+	```
+	
+	
+2025-01-28  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/sequence_biologique.h:
+	Ajout d'un commentaire pour indiquer à Emacs qu'il s'agit d'un fichier C++
+	(voir https://www.emacswiki.org/emacs/LocalVariables pour de plus amples détails).
+	
+	
+2025-01-27  DoccY <alban.mancheron@lirmm.fr>
+
+	* .gitignore, TODO, resources/test_fastq_simple.fq,
+	resources/test_fastq_simple_plusieurs_sequences_plusieurs_lignes.fq:
+	Mise à jour de ce qu'il reste à faire...
+	
+	
+2025-01-27  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/mon_prog.cpp, src/sequence_biologique.h:
+	Ajout d'une méthode `clear()` pour une instance de `SequenceBiologique`.
+	
+	
+2025-01-27  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/mon_prog.cpp:
+	Lecture d'un fichier fasta, séquence après séquence.
+	
+	
+2025-01-27  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/mon_prog.cpp:
+	Lecture caractère par caractère des fichiers d'entrée.
+	
+	
+2025-01-27  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/Makefile, src/mon_prog.cpp:
+	Ajout d'un makefile.
+	Déplacement du traitement de fichier dans une fonction dédiée.
+	
+	
+2025-01-27  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/mon_prog.cpp:
+	Ajout de l'ouverture des fichiers sous forme de flux entrants.
+	
+	
+2025-01-27  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/mon_prog.cpp:
+	Gestion des noms de fichiers passés en ligne de commande.
+	
+	
+2025-01-27  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/mon_prog.cpp:
+	Gestion des arguments passés au programme en ligne de commande.
+	
+	
+2025-01-27  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/sequence_biologique.h:
+	Ajout de la description (*header*) de la classe `SequenceBiologique`.
+	
+	
+2025-01-27  Galtier Loik <loik.galtier@etu.umontpellier.fr>
+
+	* README.md:
+	Update README.md
+	
+	
+2025-01-27  Ribes Raphael <raphael.ribes@etu.umontpellier.fr>
+
+	* README.md:
+	Fix previous readme
+	
+	
+2025-01-20  DoccY <alban.mancheron@lirmm.fr>
+
+	* .gitignore:
+	Ajout des règles permettant d'ignorer certains fichiers.
+	
+	
+2025-01-20  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/mon_prog.cpp:
+	Ajout du premier programme C++
+	Il se compile avec la commande : g++ mon_prog.cpp -o mon_prog
+	Il s'exécute en tapant : ./mon_prog
+	
+	
+2025-01-20  DoccY <alban.mancheron@lirmm.fr>
+
+	*
+	resources/test_fasta_ambigu_plusieurs_sequences_plusieurs_lignes_av
+	ec_espaces.fa, resources/test_fasta_complexe.fa,
+	resources/test_fasta_incorrect_debut_sequence.fa,
+	resources/test_fasta_incorrect_debut_sequence_2.fa,
+	resources/test_fasta_incorrect_sans_entete.fa,
+	resources/test_fasta_pollue.fa, resources/test_fasta_simple.fa,
+	resources/test_fasta_simple_plusieurs_sequences.fa,
+	resources/test_fasta_simple_plusieurs_sequences_plusieurs_lignes.fa
+	, resources/test_fasta_simple_point_virgule.fa,
+	resources/test_fasta_tux.fa:
+	Ajout des fichiers de test pour le format fasta.
+	
+	
+2024-12-09  Loik Galtier <loik2galtier@gmail.com>
+
+	* README.md:
+	better readme
+	
+	
+2024-12-02  Mickael <coquerelle.m30@gmail.com>
+
+	* :
+	Merge remote-tracking branch 'refs/remotes/origin/main'
+	
+	
+2024-12-02  Raphaël Ribes <raphael.ribes@gmail.com>
+
+	* README.md:
+	README update
+	
+	
+2024-12-02  DoccY <alban.mancheron@lirmm.fr>
+
+	* README.md:
+	Ajout de nouvelles commandes de git.
+	
+	
+2024-12-02  DoccY <alban.mancheron@lirmm.fr>
+
+	* README.md:
+	Ajout de quelques infos concernant git.
+	
+	
+2024-12-02  DoccY <alban.mancheron@lirmm.fr>
+
+	* Premier README pour le dépôt d'exemple.
+
