@@ -1,5 +1,6 @@
 #include "sequence_biologique.h"
 
+#include <cmath>
 #include <iostream>
 
 using namespace std;
@@ -121,8 +122,17 @@ void SequenceBiologique::setQuality(string q) {
   _quality = q;
 }
 
-double SequenceBiologique::getQuality(size_t p) {
-  return 0.;
+double SequenceBiologique::getProbabilityOfError(size_t p) {
+  double score = 0.0;
+  if (p >= _quality.length()) {
+    cerr << "Il n'y a pas de score qualité associé à la position " << p
+         << " de la séquence." << endl;
+  } else {
+    score = (_quality[p] - 33);
+    score /= -10;
+    score = pow(10.0, score);
+  }
+  return score;
 }
 
 void SequenceBiologique::setType(SequenceBiologique::Type t) {

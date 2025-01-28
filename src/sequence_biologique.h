@@ -35,7 +35,7 @@ class SequenceBiologique {
   std::string getSequence();
 
   void setQuality(std::string q);
-  double getQuality(size_t p);
+  double getProbabilityOfError(size_t p);
 
   void setType(Type t);
   Type getType();
