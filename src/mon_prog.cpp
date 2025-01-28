@@ -22,6 +22,7 @@ void lireFichier(string f) {
     SequenceBiologique sb;
     while (ifs) {
       int c = ifs.peek();
+      bool char_consummed = false;
       if (c != -1) { // -1 <=> fin de fichier
         // cout << "Le caractère à la colonne " << colonne
         //      << " de la ligne " << ligne
@@ -29,12 +30,16 @@ void lireFichier(string f) {
         //      << " il correspond au caractère '" << (char) c << "'" << endl;
         if (nouvelle_sequence) {
           c = ifs.get();
+          char_consummed = true;
           if (c > 32) { // Donc caractère visible
             if (colonne == 0) {
               if ((c == '>') || (c == ';')) {
                 nouvelle_sequence = false;
                 string d;
                 getline(ifs, d);
+                ++ligne;
+                colonne = 0;
+                char_consummed = false;
                 sb.setDescription(d);
               } else {
                 parseError(f, ligne, colonne, c);
@@ -47,15 +52,24 @@ void lireFichier(string f) {
           if ((colonne == 0)
               && ((c == '>') || (c == ';'))) {
             // Nouvelle séquence
+            if (!sb.getDescription().empty() || !sb.getSequence().empty()) {
+              cerr << "On vient de terminer la séquence '" << sb.getDescription() << "'"
+                   << " de taille " << sb.getSequence().length() << " :" << endl
+                   << sb.getSequence() << endl;
+            }
             nouvelle_sequence = true;
             sb.clear();
           } else {
             // Séquence en cours
             c = ifs.get();
+            char_consummed = true;
             switch (c) {
             case ';':
               // Commentaire jusqu'à la fin de la ligne
               ifs.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+              ++ligne;
+              colonne = 0;
+              char_consummed = false;
               break;
             case 'a':
             case 'c':
@@ -84,13 +98,20 @@ void lireFichier(string f) {
           }
         }
 
-        if (c == 10) { // 10 <=> '\n'
-          ++ligne;
-          colonne = 0;
-        } else {
-          ++colonne;
+        if (char_consummed) {
+          if (c == 10) { // 10 <=> '\n'
+            ++ligne;
+            colonne = 0;
+          } else {
+            ++colonne;
+          }
         }
       }
+    }
+    if (!sb.getDescription().empty() || !sb.getSequence().empty()) {
+      cerr << "On vient de terminer la séquence '" << sb.getDescription() << "'"
+           << " de taille " << sb.getSequence().length() << " :" << endl
+           << sb.getSequence() << endl;
     }
     ifs.close();
   } else {
