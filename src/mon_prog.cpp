@@ -23,7 +23,6 @@ void lireFichier(string f) {
     while (ifs) {
       int c = ifs.peek();
       if (c != -1) { // -1 <=> fin de fichier
-        
         // cout << "Le caractère à la colonne " << colonne
         //      << " de la ligne " << ligne
         //      << " avec le code " << c << " a été lu,"
@@ -55,7 +54,7 @@ void lireFichier(string f) {
             c = ifs.get();
             switch (c) {
             case ';':
-              // Commentaire jusqu'à la fin de ka ligne
+              // Commentaire jusqu'à la fin de la ligne
               ifs.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
               break;
             case 'a':
