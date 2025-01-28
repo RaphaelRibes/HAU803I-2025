@@ -30,10 +30,10 @@ void SequenceBiologique::setQuality(std::string q) {
 double SequenceBiologique::getQuality(size_t p) {
 }
 
-void SequenceBiologique::setType(Type t) {
+void SequenceBiologique::setType(SequenceBiologique::Type t) {
 }
 
-Type SequenceBiologique::getType() {
+SequenceBiologique::Type SequenceBiologique::getType() {
 }
 
 void SequenceBiologique::clear() {
