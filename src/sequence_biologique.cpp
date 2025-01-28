@@ -46,6 +46,7 @@ bool _checkType(string s, SequenceBiologique::Type t) {
       default:
         valid_type = false;
       }
+      ++i;
     }
   }
   return valid_type;
