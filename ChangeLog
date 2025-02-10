@@ -1,5 +1,12 @@
 2025-02-10  DoccY <alban.mancheron@lirmm.fr>
 
+	* src/fasta_file_reader.h, src/fastq_file_reader.h,
+	src/file_reader.h:
+	Ajoput d'une classe abstraite FileReader et des classes filles FastaFileReader et FastqFileReader (seulement les définitions).
+	
+	
+2025-02-10  DoccY <alban.mancheron@lirmm.fr>
+
 	* src/Makefile, src/mon_prog.cpp, src/sequence_biologique.cpp:
 	Mise à jour du makefile.
 	Utilisation des options de compilation `-Wall -Wextra` pour afficher tous les avertissements lors de la compilation.

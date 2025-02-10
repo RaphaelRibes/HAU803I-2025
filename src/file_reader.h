@@ -1,0 +1,93 @@
+#include <fstring>
+#include <string>
+
+class FileReader {
+
+private:
+
+  SequenceBiologique _sb;
+  std::string _filename;
+  std::ifstream _ifs;
+  size_t _line;
+  size_t _column;
+
+  /*
+   * Affiche un message d'erreur lié à la lecture du caractère passé
+   * en paramètre.
+   */
+  void _parseError(char c);
+
+protected:
+
+  /*
+   * Renvoie vrai si le caractère passé en paramètre est un caractère
+   * de début de nouvelle séquence.
+   *
+   * Cette méthode doit être surchargée par toute classe fille.
+   */
+  virtual bool _isSequenceStart(char c) = 0;
+
+  /*
+   * Renvoie vrai si le caractère passé en paramètre est un caractère
+   * marquant la fin de la séquence courante (c'est la cas si on est à
+   * la fin du fichier).
+   *
+   * Cette méthode doit être surchargée par toute classe fille.
+   */
+  virtual bool _isSequenceEnd(char c) = 0;
+
+  /*
+   * Lit la séquence qualité.
+   *
+   * Cette méthode doit être surchargée par toute classe fille.
+   */
+  virtual void _parseQuality() = 0;
+  
+public
+:
+  /*
+   * Construit un lecteur de fichier contenant des séquences
+   * biologiques.
+   */
+  FileReader();
+
+  /*
+   * Construit un lecteur de fichier contenant des séquences
+   * biologiques.
+   *
+   * Le paramètre fourni en entrée est le nom du fichier à analyser.
+   */
+  FileReader(std::string filename);
+
+  /*
+   * Ouvre le fichier dont le nom est passé en paramètre.
+   *
+   * Si un fichier était préalablement ouvert, alors celui-ci sera
+   * d'abord fermé.
+   */
+  void open(std::string filename);
+  
+  /*
+   * Ferme le fichier courant (et vide la séquence biologique en cours
+   * de lecture le cas échéant).
+   */
+  void close();
+
+  /*
+   * Charge la prochaine séquence en mémoire.
+   *
+   * Renvoie vrai si et seulement si la séquence est correctement
+   * chargée (donc si elle existe).
+   */
+  bool nextSequence();
+
+  /*
+   * Renvoie la séquence précédemment chargée (ou la séquence vide si
+   * aucune séquence n'a été chargée).
+   */
+  SequenceBiologique getCurrentSequence();
+
+};
+// Local Variables:
+// mode: c++
+// End:

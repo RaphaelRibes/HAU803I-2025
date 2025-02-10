@@ -1,0 +1,43 @@
+#include "file_reader.h"
+
+class FastqFileReader: public FileReader {
+
+protected:
+  /*
+   * Renvoie vrai si le caractère passé en paramètre est un caractère
+   * de début de nouvelle séquence (donc '@').
+   */
+  virtual bool _isSequenceStart(char c);
+
+  /*
+   * Renvoie vrai si le caractère passé en paramètre est un caractère
+   * marquant la fin de la séquence courante, donc '+'.
+   */
+  virtual bool _isSequenceEnd(char c);
+
+  /*
+   * Lit la séquence qualité.
+   */
+  virtual void _parseQuality();
+
+public:
+  
+  /*
+   * Construit un lecteur de fichier contenant des séquences
+   * biologiques au format fastq.
+   */
+  FastqFileReader();
+
+  /*
+   * Construit un lecteur de fichier contenant des séquences
+   * biologiques au format fastq.
+   *
+   * Le paramètre fourni en entrée est le nom du fichier à analyser.
+   */
+  FastqFileReader(std::string filename);
+
+};
+
+// Local Variables:
+// mode: c++
+// End:
