@@ -53,15 +53,15 @@ bool _checkType(string s, SequenceBiologique::Type t) {
 }
 
 SequenceBiologique::Type _detectType(string s) {
-  SequenceBiologique::Type t = SequenceBiologique::Type::UNKNOWN;
-  if (_checkType(s, SequenceBiologique::Type::DNA)) {
-    t = SequenceBiologique::Type::DNA;
+  SequenceBiologique::Type t = SequenceBiologique::UNKNOWN;
+  if (_checkType(s, SequenceBiologique::DNA)) {
+    t = SequenceBiologique::DNA;
   } else {
-    if (_checkType(s, SequenceBiologique::Type::RNA)) {
-      t = SequenceBiologique::Type::RNA;
+    if (_checkType(s, SequenceBiologique::RNA)) {
+      t = SequenceBiologique::RNA;
     } else {
-      if (_checkType(s, SequenceBiologique::Type::AMINO_ACID)) {
-        t = SequenceBiologique::Type::AMINO_ACID;
+      if (_checkType(s, SequenceBiologique::AMINO_ACID)) {
+        t = SequenceBiologique::AMINO_ACID;
       }
     }
   }
@@ -142,13 +142,13 @@ void SequenceBiologique::setType(SequenceBiologique::Type t) {
   } else {
     cerr << "La séquence '" << _description << " n'est pas une séquence ";
     switch (t) {
-    case Type::DNA:
+    case DNA:
       cerr << "d'ADN"; break;
-    case Type::RNA:
+    case RNA:
       cerr << "d'ARN"; break;
-    case Type::AMINO_ACID:
+    case AMINO_ACID:
       cerr << "d'acides aminés"; break;
-    case Type::UNKNOWN:
+    case UNKNOWN:
       cerr << "de type inconnu"; break;
     }
     cerr << "." << endl;

@@ -1,3 +1,11 @@
+2025-02-10  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/Makefile, src/mon_prog.cpp, src/sequence_biologique.cpp:
+	Mise à jour du makefile.
+	Utilisation des options de compilation `-Wall -Wextra` pour afficher tous les avertissements lors de la compilation.
+	Utilisation des options de compilation `-ansi -pedantic` afin d'avoir un code ultra portable.
+	
+	
 2025-01-28  DoccY <alban.mancheron@lirmm.fr>
 
 	* .gitignore:

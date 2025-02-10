@@ -12,7 +12,7 @@ void parseError(string fname, size_t ligne, size_t colonne, char c) {
 }
 
 void lireFichier(string f) {
-  ifstream ifs(f);
+  ifstream ifs(f.c_str());
   if (ifs) {
     cerr << "Fichier '" << f << "' correctement ouvert." << endl;
     size_t ligne, colonne;
@@ -77,6 +77,7 @@ void lireFichier(string f) {
             case 't':
             case 'u':
               c = toupper(c);
+              /* FALL THROUGH */
             case 'A':
             case 'C':
             case 'G':

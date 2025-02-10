@@ -1,24 +1,26 @@
 CXX = g++
+CXXFLAGS = -Wall -Wextra -ansi -pedantic
+LDFLAGS = 
 
 PROG = mon_prog
 
 SOURCES = mon_prog.cpp sequence_biologique.cpp
 OBJECTS = $(SOURCES:.cpp=.o)
 
-all: $(PROG)
-
-.PHONY: clean
+.PHONY: all clean
 .SUFFIXES: .h .cpp .o
 
+all: $(PROG)
+
 .cpp.o:
-	$(CXX) $< -c
+	$(CXX) $(CXXFLAGS) $< -c
 
 mon_prog.o: mon_prog.cpp sequence_biologique.h
 
 sequence_biologique.o: sequence_biologique.cpp sequence_biologique.h
 
 $(PROG): $(OBJECTS)
-	$(CXX) $^ -o $@
+	$(CXX) $(LDFLAGS) $^ -o $@
 
 clean:
 	rm -f $(OBJECTS)
