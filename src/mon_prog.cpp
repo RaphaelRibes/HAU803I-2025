@@ -6,7 +6,7 @@
 
 using namespace std;
 
-void usage(string &progname) {
+void usage(const string &progname) {
   cerr << "Usage: " << progname
        << " <fichier> [ <fichier> ...]"
        << endl;

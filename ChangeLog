@@ -1,6 +1,43 @@
 2025-02-11  DoccY <alban.mancheron@lirmm.fr>
 
 	* src/mon_prog.cpp:
+	Voilà il suffit simplement de déclarer que `progname` est une référence sur
+	une instance constante de `string`.
+	Puisque l'instance référencée est déclarée constante, elle ne saurait donc
+	être modifiée et toute tentative en ce sens sera donc interdite par le
+	compilateur.
+	
+	
+2025-02-11  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/mon_prog.cpp:
+	Tentative de passage du paramètre de la fonction `usage()` par référence
+	plutôt que par copie.
+	Cela ne compile pas et renvoie le message d'erreur suivant:
+	```sh
+	mon_prog.cpp: In function ‘int main(int, char**)’:
+	mon_prog.cpp:18:17: error: cannot bind non-const lvalue reference of type ‘std::string&’ {aka ‘std::__cxx11::basic_string<char>&’} to an rvalue of type ‘std::string’ {aka ‘std::__cxx11::basic_string<char>’}
+	   18 |     usage(argv[0]);
+	      |           ~~~~~~^
+	```
+	
+	Ce message nous indique que lors de l'appel de la ligne 18, le paramètre
+	`argv[0]` (qui est de type `char*` et qui est implicitement converti en
+	`std::string`) n'est accessible qu'en lecture seule.
+	Le `r` de `rvalue` signifie `right` et correspond à la partie "droite" de
+	l'« affectation », la partie gauche (`lvalue`) étant le paramètre
+	`progname` de la fonction.
+	Ainsi la partie droite n'étant pas une variable (mais un objet temporaire
+	construit à partir de `argv[0]`), elle ne peut etre modifiée dans le corps
+	de la fonction. Le fait de déclarer `progname` comme étant une référence
+	vers une instance de `string` implique que toute modification apportée à
+	`progname` sera apporté à l'instance référencée.
+	Nous verrons comment régler ce problème dans le prochain commit.
+	
+	
+2025-02-11  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/mon_prog.cpp:
 	Lors de la lecture des fichiers fasta, on force l'utilisation de l'ADN avec l'alphabet étendu.
 	Plutôt que de recréer une instance à chaque tour de boucle, on réutilise l'instance précédente
 	(ça ne change rien, c'est juste pour montrer une autre façon de procéder).
