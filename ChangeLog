@@ -1,5 +1,33 @@
 2025-02-11  DoccY <alban.mancheron@lirmm.fr>
 
+	* src/sequence_biologique.cpp, src/sequence_biologique.h:
+	Il est possible de remarquer que la construction d'une séquence biologique par
+	défaut, consiste en réalité en la même suite d'actions que d'invoquer le
+	dernier constucteur paramétré en fournissant des chaînes vides.
+	
+	Le langage C++ permet (entre autres) de gérer ce type de situation en
+	fournissant des valeurs par défaut à utiliser lorsque les paramètres sont
+	omis (cela fonctionne également pour n'importe quelle fonction ou méthode).
+	
+	Pour des raisons (évidentes) de généricité, il y a cependnant quelques
+	contraintes à respecter :
+	- Lorsqu'une fonction/méthode/... est invoqué avec moins de paramètres que ce
+	  que la signature prévoitn ce sont les paramètres les plus à droite qui
+	  prendront les valeurs par défaut.
+	- Dès lors qu'un paramètre a une valeur par défaut, tous les paramètres qui
+	  suivent doivent également en avoir une (c'est un corrolaire de l'item
+	  précédent).
+	- Les paramètres qui n'ont pas de valeur par défaut doivent être explicitement
+	  fournis.
+	- Il n'est pas possible de définir deux versions d'une fonction/méthode si
+	  l'omission de tout ou partie des paramètres par défaut crée une ambigüité
+	  (par exemple, les fonctions `int f(int a, char b = '\n')` et `int f(int a)`
+	  créent de l'ambigüité puisque l'appel de f(5) peut correspondre à l'une ou
+	  l'autre).
+	
+	
+2025-02-11  DoccY <alban.mancheron@lirmm.fr>
+
 	* src/Makefile:
 	Mise à jour des dépendances dans le `Makefile`.
 	

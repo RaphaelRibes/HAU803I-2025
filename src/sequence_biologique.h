@@ -46,28 +46,10 @@ class SequenceBiologique {
  public:
 
   /*
-   * Construit une séquence biologique vide (pas de description, pas
-   * de molécule et donc pas séquence qualité associée).
-   */
-  SequenceBiologique();
-
-  /*
-   * Construit une séquence biologique vide avec une description (pas
-   * de molécule et donc pas séquence qualité associée).
-   */
-  SequenceBiologique(const std::string &d);
-
-  /*
-   * Construit une séquence biologique avec une description et un
-   * contenu moléculaire (pas de séquence qualité associée).
-   */
-  SequenceBiologique(const std::string &d, const std::string &s);
-
-  /*
    * Construit une séquence biologique avec une description, un
    * contenu moléculaire et un séquence qualité associée.
    */
-  SequenceBiologique(const std::string &d, const std::string &s, const std::string &q);
+  SequenceBiologique(const std::string &d = "", const std::string &s = "", const std::string &q = "");
 
   /*
    * Remplace la description de l'instance par celle passée en

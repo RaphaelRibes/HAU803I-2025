@@ -41,28 +41,6 @@ SequenceBiologique::Type _detectType(const string &s) {
 
 /// Fin des fonctions cachées
 
-
-SequenceBiologique::SequenceBiologique() {
-  _description = "";
-  _sequence = "";
-  _quality = "";
-  _type = _detectType(_sequence);
-}
-
-SequenceBiologique::SequenceBiologique(const string &d) {
-  _description = d;
-  _sequence = "";
-  _quality = "";
-  _type = _detectType(_sequence);
-}
-
-SequenceBiologique::SequenceBiologique(const string &d, const string &s) {
-  _description = d;
-  _sequence = s;
-  _quality = "";
-  _type = _detectType(_sequence);
-}
-
 SequenceBiologique::SequenceBiologique(const string &d, const string &s, const string &q) {
   _description = d;
   _sequence = s;
