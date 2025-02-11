@@ -64,7 +64,7 @@ protected:
    *
    * Cette méthode doit être surchargée par toute classe fille.
    */
-  virtual bool _isSequenceStart(char c) = 0;
+  virtual bool _isSequenceStart(char c) const = 0;
 
   /*
    * Renvoie vrai si le caractère passé en paramètre est un caractère
@@ -73,7 +73,7 @@ protected:
    *
    * Cette méthode doit être surchargée par toute classe fille.
    */
-  virtual bool _isSequenceEnd(char c) = 0;
+  virtual bool _isSequenceEnd(char c) const = 0;
 
   /*
    * Lit la séquence qualité.
@@ -111,7 +111,7 @@ public:
    * Renvoie le nom du fichier en cours de lecture (ou la chaîne vide
    * si aucun fichier n'est ouvert).
    */
-  std::string getFilename();
+  std::string getFilename() const;
 
   /*
    * Renvoie le numéro de la ligne en cours de lecture dans le fichier
@@ -119,7 +119,7 @@ public:
    *
    * Cette méthode renvoit 0 si aucun fichier n'est ouvert.
    */
-  size_t getLine();
+  size_t getLine() const;
 
   /*
    * Renvoie le numéro de la colonne en cours de lecture dans le fichier
@@ -127,13 +127,13 @@ public:
    *
    * Cette méthode renvoit 0 si aucun fichier n'est ouvert.
    */
-  size_t getColumn();
+  size_t getColumn() const;
 
   /*
    * Renvoie le format du fichier en cours de lecture (UNKNOWN) sauf
    * si celle-ci a été surchargée par la classe fille.
    */
-  virtual Format getFormat();
+  virtual Format getFormat() const;
 
   /*
    * Spécifie le type de la séquence courante et des prochaines
@@ -167,7 +167,7 @@ public:
    * Renvoie la séquence précédemment chargée (ou la séquence vide si
    * aucune séquence n'a été chargée).
    */
-  SequenceBiologique getCurrentSequence();
+  SequenceBiologique getCurrentSequence() const;
 
   /*
    * Récupère le premier caractère visible du fichier passé en paramètre.

@@ -14,14 +14,14 @@ protected:
    * Renvoie vrai si le caractère passé en paramètre est un caractère
    * de début de nouvelle séquence (donc ';' ou '>').
    */
-  virtual bool _isSequenceStart(char c);
+  virtual bool _isSequenceStart(char c) const;
 
   /*
    * Renvoie vrai si le caractère passé en paramètre est un caractère
    * marquant la fin de la séquence courante (c'est la cas si on est à
    * la fin du fichier), donc un début de nouvelle séquence.
    */
-  virtual bool _isSequenceEnd(char c);
+  virtual bool _isSequenceEnd(char c) const;
 
   /*
    * Lit la séquence qualité, donc ici ne fait rien.
@@ -42,7 +42,7 @@ public:
   /*
    * Renvoie le format du fichier en cours de lecture.
    */
-  virtual Format getFormat();
+  virtual Format getFormat() const;
 
 };
 

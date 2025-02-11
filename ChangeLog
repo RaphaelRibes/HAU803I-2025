@@ -1,5 +1,12 @@
 2025-02-11  DoccY <alban.mancheron@lirmm.fr>
 
+	* src/fasta_file_reader.cpp, src/fasta_file_reader.h,
+	src/fastq_file_reader.h, src/file_reader.cpp, src/file_reader.h:
+	Mise à jour des méthodes en lecture seule dans les autres classes.
+	
+	
+2025-02-11  DoccY <alban.mancheron@lirmm.fr>
+
 	* src/mon_prog.cpp, src/sequence_biologique.cpp,
 	src/sequence_biologique.h:
 	Ajout du qualificatif `const` aux méthodes d'accès en lecture de la classe

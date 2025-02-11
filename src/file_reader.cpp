@@ -36,19 +36,19 @@ void FileReader::close() {
   _line = _column = 0;
 }
 
-string FileReader::getFilename() {
+string FileReader::getFilename() const {
   return _filename;
 }
 
-size_t FileReader::getLine() {
+size_t FileReader::getLine() const {
   return _ifs ? _line + 1 : _line;
 }
 
-size_t FileReader::getColumn() {
+size_t FileReader::getColumn() const {
   return _ifs ? _column + 1 : _column;
 }
 
-FileReader::Format FileReader::getFormat() {
+FileReader::Format FileReader::getFormat() const {
   return UNKNOWN;
 }
 
@@ -154,7 +154,7 @@ bool FileReader::nextSequence() {
   return (state > 0);
 }
 
-SequenceBiologique FileReader::getCurrentSequence() {
+SequenceBiologique FileReader::getCurrentSequence() const {
   return _sb;
 }
 
