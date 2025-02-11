@@ -119,6 +119,58 @@ class SequenceBiologique {
    */
   void clear();
 
+  /*
+   * Détermine si le caractère passé en paramètre correspond au type
+   * de la séquence courante.
+   */
+  bool isValid(char c);
+
+  /*
+   * Détermine si le caractère passé en paramètre correspond au type
+   * demandé.
+   */
+  static bool isValid(char c, Type t);
+
+  /*
+   * Détermine si le caractère passé en paramètre correspond à une
+   * base désoxyribonucléique.
+   *
+   * Ceci est équivalent à l'appel de
+   *
+   *     isValid(c, SequenceBiologique::DNA)
+   */
+  static bool isDNA(char c);
+
+  /*
+   * Détermine si le caractère passé en paramètre correspond à une
+   * base désoxyribonucléique en utilisant l'alphabet étendu.
+   *
+   * Ceci est équivalent à l'appel de
+   *
+   *     isValid(c, SequenceBiologique::EXTENDED_DNA)
+   */
+  static bool isExtendedDNA(char c);
+
+  /*
+   * Détermine si le caractère passé en paramètre correspond à une
+   * base ribonucléique.
+   *
+   * Ceci est équivalent à l'appel de
+   *
+   *     isValid(c, SequenceBiologique::RNA)
+   */
+  static bool isRNA(char c);
+
+  /*
+   * Détermine si le caractère passé en paramètre correspond à un des
+   * 22 acides aminés connus.
+   *
+   * Ceci est équivalent à l'appel de
+   *
+   *     isValid(c, SequenceBiologique::AMINO_ACID)
+   */
+  static bool isAminoAcid(char c);
+
 };
 
 #endif
