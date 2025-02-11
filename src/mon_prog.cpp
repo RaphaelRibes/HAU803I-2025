@@ -32,7 +32,7 @@ int main(int argc, char *argv[]) {
     reader.setSequenceType(SequenceBiologique::EXTENDED_DNA);
     cout << "=> Fichier '" << reader.getFilename() << "' ouvert" << endl;
     while (reader.nextSequence()) {
-      SequenceBiologique sb = reader.getCurrentSequence();
+      SequenceBiologique &sb = reader.getCurrentSequence();
       processSequence(sb);
     }
     cout << "Fermeture du fichier '" << reader.getFilename() << "'" << endl

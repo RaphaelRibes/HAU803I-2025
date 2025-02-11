@@ -1,5 +1,105 @@
 2025-02-11  DoccY <alban.mancheron@lirmm.fr>
 
+	* src/mon_prog.cpp:
+	On retrouve le problème précédent. Donc en fait, en décomposant on ne gagne rien.
+	
+	```sh
+	mon_prog.cpp: In function ‘int main(int, char**)’:
+	mon_prog.cpp:35:57: error: cannot bind non-const lvalue reference of type ‘SequenceBiologique&’ to an rvalue of type ‘SequenceBiologique’
+	   35 |       SequenceBiologique &sb = reader.getCurrentSequence();
+	      |                                ~~~~~~~~~~~~~~~~~~~~~~~~~^~
+	make: *** [Makefile:164: mon_prog_mon_prog.o] Error 1
+	```
+	
+	et en déclarant le paramètre `const SequenceBiologique &sb = ...` cela ne fonctionne toujours pas.
+	
+	```sh
+	mon_prog.cpp: In function ‘int main(int, char**)’:
+	mon_prog.cpp:36:23: error: binding reference of type ‘SequenceBiologique&’ to ‘const SequenceBiologique’ discards qualifiers
+	   36 |       processSequence(sb);
+	      |                       ^~
+	mon_prog.cpp:15:42: note:   initializing argument 1 of ‘void processSequence(SequenceBiologique&)’
+	   15 | void processSequence(SequenceBiologique &sb) {
+	      |                      ~~~~~~~~~~~~~~~~~~~~^~
+	make: *** [Makefile:164: mon_prog_mon_prog.o] Error 1
+	```
+	
+	Le problème réside dans le fait que le fichier `mon_prog.cpp` ne dispose
+	d'aucune information sur les méthodes d'accès en lecture (qui ne modifient
+	pas les instances) de la classe `SequrenceBiologique`. Il faut donc, dans le
+	ficheir d'entête, préciser les méthodes qui offrent la garantie de ne pas
+	modifier les instances en les suffixant du qualificatif `const`.
+	Ce sera le prochain commit.
+	
+	
+2025-02-11  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/mon_prog.cpp:
+	Le problème semble réglé... sauf qu'on vient de créer une copie de la
+	séquence !
+	Donc on est revenu à la case départ.
+	
+	
+2025-02-11  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/mon_prog.cpp:
+	Le fait d'enlever le mot clé `const` ne résout pas complétement le problème
+	mais semble indiquer que le souci réside dans le paramètre passé.
+	
+	```sh
+	mon_prog.cpp: In function ‘int main(int, char**)’:
+	mon_prog.cpp:35:48: error: cannot bind non-const lvalue reference of type ‘SequenceBiologique&’ to an rvalue of type ‘SequenceBiologique’
+	   35 |       processSequence(reader.getCurrentSequence());
+	      |                       ~~~~~~~~~~~~~~~~~~~~~~~~~^~
+	mon_prog.cpp:15:42: note:   initializing argument 1 of ‘void processSequence(SequenceBiologique&)’
+	   15 | void processSequence(SequenceBiologique &sb) {
+	      |                      ~~~~~~~~~~~~~~~~~~~~^~
+	make: *** [Makefile:164: mon_prog_mon_prog.o] Error 1
+	```
+	
+	
+2025-02-11  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/mon_prog.cpp:
+	Il y a clairement un souci à la compilation... qui nous explique que
+	globalement, nous ne sommes pas autorisé à utiliser les méthodes sur
+	l'instance passée en référence constante car précisemment elle l'est.
+	
+	```sh
+	mon_prog.cpp: In function ‘void processSequence(const SequenceBiologique&)’:
+	mon_prog.cpp:16:61: error: passing ‘const SequenceBiologique’ as ‘this’ argument discards qualifiers [-fpermissive]
+	   16 |   cout << "On dispose de la séquence '" << sb.getDescription() << "'"
+	      |                                            ~~~~~~~~~~~~~~~~~^~
+	In file included from mon_prog.cpp:3:
+	sequence_biologique.h:63:15: note:   in call to ‘std::string SequenceBiologique::getDescription()’
+	   63 |   std::string getDescription();
+	      |               ^~~~~~~~~~~~~~
+	mon_prog.cpp:17:42: error: passing ‘const SequenceBiologique’ as ‘this’ argument discards qualifiers [-fpermissive]
+	   17 |        << " de taille " << sb.getSequence().length() << " :" << endl
+	      |                            ~~~~~~~~~~~~~~^~
+	sequence_biologique.h:74:15: note:   in call to ‘std::string SequenceBiologique::getSequence()’
+	   74 |   std::string getSequence();
+	      |               ^~~~~~~~~~~
+	mon_prog.cpp:18:25: error: passing ‘const SequenceBiologique’ as ‘this’ argument discards qualifiers [-fpermissive]
+	   18 |        << sb.getSequence() << endl;
+	      |           ~~~~~~~~~~~~~~^~
+	sequence_biologique.h:74:15: note:   in call to ‘std::string SequenceBiologique::getSequence()’
+	   74 |   std::string getSequence();
+	      |               ^~~~~~~~~~~
+	make: *** [Makefile:164: mon_prog_mon_prog.o] Error 1
+	```
+	
+	
+2025-02-11  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/mon_prog.cpp:
+	Délocalisation du traitement d'une séquence donnée.
+	Cette version fonctionne correctement mais crée une copie de la séquence (passage de paramètre par copies).
+	Dans le prochain commit, nous essaierons de gérer cette situaiton.
+	
+	
+2025-02-11  DoccY <alban.mancheron@lirmm.fr>
+
 	* Makefile, README.md, resources/Makefile:
 	Ajout d'un Makefile à la racine du projet qui invoque make avec les mêmes
 	arguments récursivement dans les sous-répertoires.
