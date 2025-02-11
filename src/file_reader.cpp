@@ -15,8 +15,11 @@ FileReader::FileReader(string filename) {
 }
 
 void FileReader::_parseError(char c) {
-  cerr << "Avertissement: fichier '" << getFilename() << "' mal formé." << endl
-       << "Le caractère '" << c << "' a été trouvé à la ligne " << getLine()
+  cerr << "Avertissement: fichier '" << getFilename() << "' mal formé." << endl;
+  if (!_sb.getDescription().empty()) {
+    cerr << "[Séquence '" << _sb.getDescription() << "']" << endl;
+  }
+  cerr << "Le caractère '" << c << "' a été trouvé à la ligne " << getLine()
        << " et à la colonne " << getColumn() << " mais n'était pas attendu." << endl;
 }
 
@@ -41,11 +44,11 @@ string FileReader::getFilename() {
 }
 
 size_t FileReader::getLine() {
-  return _ifs ? _line : _line + 1;
+  return _ifs ? _line + 1 : _line;
 }
 
 size_t FileReader::getColumn() {
-  return _ifs ? _column : _column + 1;
+  return _ifs ? _column + 1 : _column;
 }
 
 FileReader::Format FileReader::getFormat() {
