@@ -1,5 +1,11 @@
 2025-02-11  DoccY <alban.mancheron@lirmm.fr>
 
+	* .gitignore:
+	Interdiction de suivre un fichier ChangeLog dans un sous-répertoire (ça c'est pour moi).
+	
+	
+2025-02-11  DoccY <alban.mancheron@lirmm.fr>
+
 	* src/sequence_biologique.cpp, src/sequence_biologique.h:
 	Il est possible de remarquer que la construction d'une séquence biologique par
 	défaut, consiste en réalité en la même suite d'actions que d'invoquer le
