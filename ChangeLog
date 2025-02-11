@@ -1,6 +1,13 @@
 2025-02-11  DoccY <alban.mancheron@lirmm.fr>
 
 	* src/Makefile:
+	Automatisation de la gestion des dépendances et ajout de facilités permettant
+	d'automatiser la génération de plusieurs programmes.
+	
+	
+2025-02-11  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/Makefile:
 	Ajout de commentaires dans le Makefile.
 	
 	

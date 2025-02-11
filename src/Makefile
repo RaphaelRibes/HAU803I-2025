@@ -51,19 +51,122 @@ CXXFLAGS = -Wall -Wextra -ansi -pedantic
 # Options pour l'édition des liens
 LDFLAGS = 
 
+# Masquage des commandes de compilation
+# Il suffit de commenter cette ligne ou d'invoquer make avec l'argument MSQ="" pour voir apparaîre les commandes.
+MSQ = @
+
+# Répertoire (caché) contenant les dépendances entre
+# les différents fichiers sources
+DEPDIR = .dep
+
 
 ######################
 # Fichiers du projet #
 ######################
 
-# Définit la variable contenant le nom du programme à générer par défaut
-PROG = mon_prog
+# Définit la variable contenant tous les programmes à générer par défaut
+PROGS = mon_prog
 
-# Sources du programme
-SOURCES = mon_prog.cpp sequence_biologique.cpp file_reader.cpp fasta_file_reader.cpp
+# Sources du programme mon_prog
+mon_prog_SOURCES =				\
+  mon_prog.cpp					\
+  sequence_biologique.cpp sequence_biologique.h	\
+  file_reader.cpp file_reader.h			\
+  fasta_file_reader.cpp fasta_file_reader.h
 
-# Composants binaires du programme
-OBJECTS = $(SOURCES:.cpp=.o)
+
+#################################
+# Calcul de la cible par défaut #
+#################################
+
+ifeq ($(wildcard $(DEPDIR)), )
+# Cas où le répertoire $(DEPDIR) n'existe pas La cible par défaut va
+# appeler la cible $(DEPDIR) [qui va créer le répertoire $(DEPDIR)]
+# Puis appeler récursivement la commande make.
+all: $(DEPDIR)
+	$(MAKE)
+else
+# Cas où le répertoire $(DEPDIR) existe déjà Dans ce cas, la cible par
+# défaut correspond à la génération des programmes contenus dans la
+# variable $(PROGS)
+all: $(PROGS)
+# Le répertoire $(DEPDIR) existe, il faut inclure les fichiers qu'il
+# contient et qui décrivent les dépendances entre les différents
+# fichiers sources
+include $(wildcard $(DEPDIR)/*)
+endif
+
+################################################
+# Automatisation de la gestion des dépendances #
+################################################
+
+# L'outil 'make' propose un certain nombre de fonctions de
+# manipulation de chaînes de caractères :
+# - La fonction 'firstword' renvoie le premier mot de de son paramètre
+#   Par exemple l'appel de la fonction 'firstword' sur la chaîne
+#   ' toto titi tutu ' renvoie 'toto'
+# - La fonction 'strip' supprime les espaces au début et à la fin de
+#   son paramètre Par exemple l'appel de strip sur ' toto ' renvoie
+#   'toto'
+
+# La fonction 'reduce' suivante (qui n'existe pas nativement dans
+# 'make') est une fonction récursive qui s'appelle avec une fonction
+# en premier paramètre et une liste de mots (séparés par des espaces)
+# en second paramètre.
+# Cette fonction applique la fonction passée en paramètre sur deux
+# arguments : la tête de la liste et la queue de la liste.
+# Le cas d'arrêt est lorsque l'appel récursif produit la même valeur
+# que la liste initiale
+reduce = $(if $(strip $2),$(call reduce,$1,$(wordlist 2,$(words $2),$2),$(call $1,$(firstword $2),$3)),$3)
+
+# La fonction 'check_uniq' suivante (qui n'existe pas nativement non
+# plus) prend un élément à chercher et une liste en paramètre. Si
+# l'élément cherché est présent dans la liste, la liste est renvoyée
+# en l'état, sinon la liste est renvoyée avec l'élément ajouté à la
+# fin.
+check_uniq = $(if $(filter $1,$2),$2,$2 $1)
+
+# La fonction 'uniq' suivante (elle non plus n'existe pas nativement)
+# prend une liste en paramètre et renvoie la liste sans doublons.
+uniq = $(call reduce,check_uniq,$1)
+
+# Fonction permettant de définir les variables spécifiques associées à
+# un programme.
+# L'appel de 'add_program' avec le paramètre 'toto' va générer la
+# variable 'toto_OBJECTS' qui va contenir tous les fichiers .o
+# nécessaires à la fabrication du binaire 'toto'.
+# Tous les fichiers "objects" seront par ailleurs préfixés de 'toto_'
+# (e.g., si le fichier 'titi.cpp' fait partie des sources de 'toto',
+# alors le fichier 'toto_titi.o' sera ajouté aux dépendances de 'toto'
+# et la règle de fabrication de 'toto_titi.o' à partir de 'titi.cpp'
+# sera générée.
+define add_program =
+  $(eval curcpp := $(filter %.cpp,$($(1)_SOURCES)))
+  $(1)_OBJECTS = $(patsubst %.cpp,$(1)_%.o,$(curcpp))
+  $(1): $$($(1)_OBJECTS)
+	@echo "Fabrication du fichier '$$@' à partir de '$$^'"
+	$(MSQ)$(CXX) $(LDFLAGS) $($(1)_LDFLAGS) $$^ $($(1)_LIBS:%=-l%) -o $(1)
+	@echo
+  $(1)_%.o: %.cpp
+	@echo "Compilation du fichier '$$<'"
+	@echo "- création du fichier de dépendances '$(DEPDIR)/$$(@:.o=.depend)'"
+	@echo "- création du fichier '$$@'"
+	$(MSQ)$(CXX) $(CXXFLAGS) $($(1)_CXXFLAGS) -MT $$@ -MMD -MP -MF $(DEPDIR)/$$(@:.o=.depend) -c -o $$@ $$<
+	@echo
+  OBJECTS += $$($(1)_OBJECTS)
+endef
+
+# Pour chaque programme de la variable $(PROGS) on appelle la fonction
+# add_program
+$(foreach prog, $(PROGS),$(eval $(call add_program,$(prog))))
+
+# Construction de la liste de tous les fichiers requis pour le projet
+# (avec suppression des doublons)
+FILES=$(call uniq,$(foreach prog,$(PROGS),$($(prog)_SOURCES))) Makefile
+# Extraction des fichiers .cpp de la liste des fichiers du projet
+SOURCES=$(filter %.cpp,$(FILES))
+# Extraction des fichiers .h de la liste des fichiers du projet
+HEADERS=$(filter %.h,$(FILES))
 
 
 ####################
@@ -74,44 +177,21 @@ OBJECTS = $(SOURCES:.cpp=.o)
 .PHONY: all clean
 
 # Suffixes des fichiers à gérer
-.SUFFIXES: .h .cpp .o
+.SUFFIXES: .h .cpp .o .depend
 
-
-####################
-# Cible par défaut #
-####################
-
-all: $(PROG)
-
-
-############################
-# Dépendances des fichiers #
-############################
-
-fasta_file_reader.o: fasta_file_reader.cpp fasta_file_reader.h file_reader.h sequence_biologique.h
-
-file_reader.o: file_reader.cpp file_reader.h sequence_biologique.h
-
-mon_prog.o: mon_prog.cpp sequence_biologique.h file_reader.h fasta_file_reader.h
-
-sequence_biologique.o: sequence_biologique.cpp sequence_biologique.h
-
-
-#######################
-# Recettes génériques #
-#######################
-
-
-# Composants binaires
-.cpp.o:
-	$(CXX) $(CXXFLAGS) $< -c
-
-# Le programme
-$(PROG): $(OBJECTS)
-	$(CXX) $(LDFLAGS) $^ -o $@
+# Répertoire contenant les dépendances
+$(DEPDIR):
+	@echo "Création du répertoire de stockage des dépendances des fichiers sources"
+	$(MSQ)mkdir -p "$@"
 
 # Nettoyage
 clean:
-	rm -f $(OBJECTS)
-	rm -f $(PROG)
-	rm -f *~
+	@echo "Suppression du répertoire contenant les dépendances ($(DEPDIR))"
+	$(MSQ)rm -rf $(DEPDIR)
+	@echo "Suppression des programmes ($(PROGS))"
+	$(MSQ)rm -f $(PROGS)
+	@echo "Suppression des fichiers binaires ($(OBJECTS))"
+	$(MSQ)rm -f $(OBJECTS)
+	@echo "Suppression des fichiers de backup"
+	$(MSQ)rm -f *~
+	@echo
