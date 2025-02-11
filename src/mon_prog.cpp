@@ -12,6 +12,12 @@ void usage(const string &progname) {
        << endl;
 }
 
+void processSequence(SequenceBiologique sb) {
+  cout << "On dispose de la séquence '" << sb.getDescription() << "'"
+       << " de taille " << sb.getSequence().length() << " :" << endl
+       << sb.getSequence() << endl;
+}
+
 int main(int argc, char *argv[]) {
 
   if (argc <= 1) {
@@ -26,10 +32,7 @@ int main(int argc, char *argv[]) {
     reader.setSequenceType(SequenceBiologique::EXTENDED_DNA);
     cout << "=> Fichier '" << reader.getFilename() << "' ouvert" << endl;
     while (reader.nextSequence()) {
-      SequenceBiologique sb = reader.getCurrentSequence();
-      cout << "On dispose de la séquence '" << sb.getDescription() << "'"
-           << " de taille " << sb.getSequence().length() << " :" << endl
-           << sb.getSequence() << endl;
+      processSequence(reader.getCurrentSequence());
     }
     cout << "Fermeture du fichier '" << reader.getFilename() << "'" << endl
          << "==================================================" << endl;
