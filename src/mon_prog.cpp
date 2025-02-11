@@ -12,7 +12,7 @@ void usage(const string &progname) {
        << endl;
 }
 
-void processSequence(const SequenceBiologique &sb) {
+void processSequence(SequenceBiologique &sb) {
   cout << "On dispose de la séquence '" << sb.getDescription() << "'"
        << " de taille " << sb.getSequence().length() << " :" << endl
        << sb.getSequence() << endl;
