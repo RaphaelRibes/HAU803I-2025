@@ -106,8 +106,11 @@ class SequenceBiologique {
   /*
    * Remplace le type de la séquence biologique par celui passé en
    * paramètre.
+   *
+   * Cette méthode renvoie vrai si et seulement si le changement a été
+   * correctement effecté.
    */
-  void setType(Type t);
+  bool setType(Type t);
 
   /*
    * Renvoie le type de la séquence la séquence biologique.

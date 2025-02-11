@@ -106,10 +106,12 @@ double SequenceBiologique::getProbabilityOfError(size_t p) {
   return score;
 }
 
-void SequenceBiologique::setType(SequenceBiologique::Type t) {
+bool SequenceBiologique::setType(SequenceBiologique::Type t) {
+  bool ok = true;
   if (_checkType(_sequence, t)) {
     _type = t;
   } else {
+    ok = false;
     cerr << "La séquence '" << _description << " n'est pas une séquence ";
     switch (t) {
     case DNA:
@@ -125,6 +127,7 @@ void SequenceBiologique::setType(SequenceBiologique::Type t) {
     }
     cerr << "." << endl;
   }
+  return ok;
 }
 
 SequenceBiologique::Type SequenceBiologique::getType() {

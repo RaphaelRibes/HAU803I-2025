@@ -141,6 +141,26 @@ public:
   virtual Format getFormat();
 
   /*
+   * Spécifie le type de la séquence courante et des prochaines
+   * séquences du fichier.
+   *
+   * Cette opération sera sans effet si la séquence courante n'est pas
+   * au format demandé. Le cas échéant, une solution est d'invoquer la
+   * méthode clearCurrentSequence() au préalable (dans ce cas, le
+   * changement de type sera effectif pour la prochaine séquence lue).
+   *
+   * La méthode renvoie vrai si et seulement si le changement de type
+   * a correctement été effectué.
+   */
+  bool setSequenceType(SequenceBiologique::Type t);
+
+  /*
+   * Efface la séquence courante de la mémoire. Cela permet notamment
+   * de changer le type de séquence lue en cours de fichier.
+   */
+  void clearCurrentSequence();
+
+  /*
    * Charge la prochaine séquence en mémoire.
    *
    * Renvoie vrai si et seulement si la séquence est correctement

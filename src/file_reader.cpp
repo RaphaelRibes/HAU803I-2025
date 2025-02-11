@@ -55,6 +55,16 @@ FileReader::Format FileReader::getFormat() {
   return UNKNOWN;
 }
 
+bool FileReader::setSequenceType(SequenceBiologique::Type t) {
+  return _sb.setType(t);
+}
+
+void FileReader::clearCurrentSequence() {
+  SequenceBiologique::Type t = _sb.getType();
+  _sb.clear();
+  _sb.setType(t);
+}
+
 bool FileReader::nextSequence() {
   if (!_ifs) return false;
 
@@ -62,7 +72,16 @@ bool FileReader::nextSequence() {
   // state 0 => lecture de la description
   // state 1 => lecture de la séquence nucléotidique
   // state 2 => fin de la séquence
+
+  // Sauvegarde du type de séquence (UNKNOWN tant qu'aucune séquence
+  // n'a été lue depuis l'ouverture du fichier).
+  SequenceBiologique::Type t = _sb.getType();
+
   _sb.clear();
+
+  // On force le type de la séquence à être identique à celui des
+  // précédentes séquences.
+  _sb.setType(t);
 
   while (_ifs && (state < 2)) {
     int c = _ifs.peek();
@@ -109,30 +128,18 @@ bool FileReader::nextSequence() {
             _column = 0;
             char_consummed = false;
             break;
-          case 'a':
-          case 'c':
-          case 'g':
-          case 't':
-          case 'u':
-            c = toupper(c);
-            /* FALL THROUGH */
-          case 'A':
-          case 'C':
-          case 'G':
-          case 'T':
-          case 'U':
-            {
-              string s = _sb.getSequence();
-              s += c;
-              _sb.setSequence(s);
-            }
-            break;
           case ' ':
           case '\t':
           case '\n':
             break;
           default:
-            _parseError(c);
+            if (_sb.isValid(c)) {
+              string s = _sb.getSequence();
+              s += c;
+              _sb.setSequence(s);
+            } else {
+              _parseError(c);
+            }
           }
         }
       }
