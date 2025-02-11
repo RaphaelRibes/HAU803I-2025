@@ -1,5 +1,18 @@
 2025-02-11  DoccY <alban.mancheron@lirmm.fr>
 
+	* src/mon_prog.cpp, src/sequence_biologique.cpp,
+	src/sequence_biologique.h:
+	Ajout du qualificatif `const` aux méthodes d'accès en lecture de la classe
+	`SequenceBiologique`.
+	À noter, les méthodes statiques ne modifiant aucune instance, cela n'a pas
+	de sens de vouloir les marquer `const`.
+	De même, ajouter le qualificatif `const` à la méthode `clear()` (par exemple)
+	ne compilera pas. Vous aurez un message très clair vous indiquant que vous ne
+	pouvez pas modifer les attributs dans une méthode d'accès en lecture.
+	
+	
+2025-02-11  DoccY <alban.mancheron@lirmm.fr>
+
 	* src/mon_prog.cpp:
 	On retrouve le problème précédent. Donc en fait, en décomposant on ne gagne rien.
 	

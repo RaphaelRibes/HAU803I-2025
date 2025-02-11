@@ -60,7 +60,7 @@ class SequenceBiologique {
   /*
    * Renvoie la description de la séquence biologique.
    */
-  std::string getDescription();
+  std::string getDescription() const;
 
   /*
    * Remplace la séquence moléculaire de l'instance par celle passée
@@ -71,7 +71,7 @@ class SequenceBiologique {
   /*
    * Renvoie la séquence moléculaire de la séquence biologique.
    */
-  std::string getSequence();
+  std::string getSequence() const;
 
   /*
    * Remplace la séquence qualité de l'instance par celle passée
@@ -83,7 +83,7 @@ class SequenceBiologique {
    * Renvoie la probabilité d'erreur associée à la molécule à la
    * position donnée en paramètre.
    */
-  double getProbabilityOfError(size_t p);
+  double getProbabilityOfError(size_t p) const;
 
   /*
    * Remplace le type de la séquence biologique par celui passé en
@@ -97,7 +97,7 @@ class SequenceBiologique {
   /*
    * Renvoie le type de la séquence la séquence biologique.
    */
-  Type getType();
+  Type getType() const;
 
   /*
    * Efface toutes les informations de la séquence biologique.
@@ -108,7 +108,7 @@ class SequenceBiologique {
    * Détermine si le caractère passé en paramètre correspond au type
    * de la séquence courante.
    */
-  bool isValid(char c);
+  bool isValid(char c) const;
 
   /*
    * Détermine si le caractère passé en paramètre correspond au type

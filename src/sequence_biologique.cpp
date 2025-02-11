@@ -52,7 +52,7 @@ void SequenceBiologique::setDescription(const string &d) {
   _description = d;
 }
 
-string SequenceBiologique::getDescription() {
+string SequenceBiologique::getDescription() const {
   return _description;
 }
 
@@ -63,7 +63,7 @@ void SequenceBiologique::setSequence(const string &s) {
   }
 }
 
-string SequenceBiologique::getSequence() {
+string SequenceBiologique::getSequence() const {
   return _sequence;
 }
 
@@ -71,7 +71,7 @@ void SequenceBiologique::setQuality(const string &q) {
   _quality = q;
 }
 
-double SequenceBiologique::getProbabilityOfError(size_t p) {
+double SequenceBiologique::getProbabilityOfError(size_t p) const {
   double score = 0.0;
   if (p >= _quality.length()) {
     cerr << "Il n'y a pas de score qualité associé à la position " << p
@@ -108,7 +108,7 @@ bool SequenceBiologique::setType(SequenceBiologique::Type t) {
   return ok;
 }
 
-SequenceBiologique::Type SequenceBiologique::getType() {
+SequenceBiologique::Type SequenceBiologique::getType() const {
   return _type;
 }
 
@@ -119,7 +119,7 @@ void SequenceBiologique::clear() {
   _type = _detectType(_sequence);
 }
 
-bool SequenceBiologique::isValid(char c) {
+bool SequenceBiologique::isValid(char c) const {
   return isValid(c, _type);
 }
 
