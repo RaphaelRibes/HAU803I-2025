@@ -1,0 +1,166 @@
+#include "file_reader.h"
+
+#include <iostream>
+#include <limits>
+
+using namespace std;
+
+FileReader::FileReader() {
+  _filename = "";
+  _line = _column = 0;
+}
+
+FileReader::FileReader(string filename) {
+  open(filename);
+}
+
+void FileReader::_parseError(char c) {
+  cerr << "Avertissement: fichier '" << getFilename() << "' mal formé." << endl
+       << "Le caractère '" << c << "' a été trouvé à la ligne " << getLine()
+       << " et à la colonne " << getColumn() << " mais n'était pas attendu." << endl;
+}
+
+void FileReader::open(string filename) {
+  close();
+  _ifs.open(filename.c_str());
+  if (_ifs) {
+    _filename = filename;
+  } else {
+    close();
+  }
+}
+
+void FileReader::close() {
+  _ifs.close();
+  _filename = "";
+  _line = _column = 0;
+}
+
+string FileReader::getFilename() {
+  return _filename;
+}
+
+size_t FileReader::getLine() {
+  return _ifs ? _line : _line + 1;
+}
+
+size_t FileReader::getColumn() {
+  return _ifs ? _column : _column + 1;
+}
+
+FileReader::Format FileReader::getFormat() {
+  return UNKNOWN;
+}
+
+bool FileReader::nextSequence() {
+  if (!_ifs) return false;
+
+  int state = 0;
+  // state 0 => lecture de la description
+  // state 1 => lecture de la séquence nucléotidique
+  // state 2 => fin de la séquence
+  _sb.clear();
+
+  while (_ifs && (state < 2)) {
+    int c = _ifs.peek();
+    bool char_consummed = false;
+    if (c != -1) { // -1 <=> fin de fichier
+      // cout << "Le caractère à la colonne " << _column
+      //      << " de la ligne " << _line
+      //      << " avec le code " << c << " a été lu,"
+      //      << " il correspond au caractère '" << (char) c << "'" << endl;
+      if (state == 0) {
+        c = _ifs.get();
+        char_consummed = true;
+        if (c > 32) { // Donc caractère visible
+          if (_column == 0) {
+            if (_isSequenceStart(c)) {
+              state = 1;
+              string d;
+              getline(_ifs, d);
+              ++_line;
+              _column = 0;
+              char_consummed = false;
+              _sb.setDescription(d);
+            } else {
+              _parseError(c);
+            }
+          } else { // Le caractère n'est pas en début de ligne
+            _parseError(c);
+          }
+        }
+      } else {
+        if ((_column == 0)
+            && (_isSequenceEnd(c))) {
+          _parseQuality();
+          state = 2;
+        } else {
+          // Séquence en cours
+          c = _ifs.get();
+          char_consummed = true;
+          switch (c) {
+          case ';':
+            // Commentaire jusqu'à la fin de la ligne
+            _ifs.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            ++_line;
+            _column = 0;
+            char_consummed = false;
+            break;
+          case 'a':
+          case 'c':
+          case 'g':
+          case 't':
+          case 'u':
+            c = toupper(c);
+            /* FALL THROUGH */
+          case 'A':
+          case 'C':
+          case 'G':
+          case 'T':
+          case 'U':
+            {
+              string s = _sb.getSequence();
+              s += c;
+              _sb.setSequence(s);
+            }
+            break;
+          case ' ':
+          case '\t':
+          case '\n':
+            break;
+          default:
+            _parseError(c);
+          }
+        }
+      }
+
+      if (char_consummed) {
+        if (c == 10) { // 10 <=> '\n'
+          ++_line;
+          _column = 0;
+        } else {
+          ++_column;
+        }
+      }
+    }
+  }
+  return (state > 0);
+}
+
+SequenceBiologique FileReader::getCurrentSequence() {
+  return _sb;
+}
+
+char FileReader::getFirstVisibleChar(string filename) {
+  ifstream ifs(filename.c_str());
+  if(!ifs) return '\0';
+  int prev_char = -1, cur_char = -1;
+  while (ifs && (cur_char < 32)) {
+    prev_char = cur_char;
+    cur_char = ifs.get();
+  }
+  if (!ifs || (prev_char != -1) || (prev_char != 10)) {
+    cur_char = 0;
+  }
+  return cur_char;
+}
