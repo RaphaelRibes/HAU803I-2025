@@ -1,5 +1,12 @@
 2025-02-11  DoccY <alban.mancheron@lirmm.fr>
 
+	* Makefile, README.md, resources/Makefile:
+	Ajout d'un Makefile à la racine du projet qui invoque make avec les mêmes
+	arguments récursivement dans les sous-répertoires.
+	
+	
+2025-02-11  DoccY <alban.mancheron@lirmm.fr>
+
 	* src/Makefile:
 	Automatisation de la gestion des dépendances et ajout de facilités permettant
 	d'automatiser la génération de plusieurs programmes.
