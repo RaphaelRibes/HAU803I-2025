@@ -1,5 +1,56 @@
 2025-02-11  DoccY <alban.mancheron@lirmm.fr>
 
+	* src/mon_prog.cpp:
+	Lors de la lecture des fichiers fasta, on force l'utilisation de l'ADN avec l'alphabet étendu.
+	Plutôt que de recréer une instance à chaque tour de boucle, on réutilise l'instance précédente
+	(ça ne change rien, c'est juste pour montrer une autre façon de procéder).
+	
+	
+2025-02-11  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/file_reader.cpp, src/file_reader.h,
+	src/sequence_biologique.cpp, src/sequence_biologique.h:
+	Dans la version précédente, il n'était pas possible de lire autre chose que
+	de l'ADN ou de l'ARN. Dorénavant, il est possible de lire également de l'ADN
+	avec l'alphabet étendu ainsi que des séquences protéiques.
+	
+	Il est également possible maintenant de définir explicitement le type de
+	séquence à lire dans le fichier (ADN, ADN étendu, ARN, protéines).
+	
+	
+2025-02-11  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/sequence_biologique.cpp, src/sequence_biologique.h:
+	Déplacement des fonctions cachées en méthodes statiques publiques puisque
+	finalement nous allons en avoir besoin lors de la lecture des fichiers.
+	
+	Changement lors de la vérification de la validité d'un caractère lorsque
+	le type est inconnu. Précédemment la fonction renvoyait faux, dorénavant
+	elle renvoie vrai.
+	
+	
+2025-02-11  DoccY <alban.mancheron@lirmm.fr>
+
+	*
+	resources/test_fasta_ambigu_plusieurs_sequences_plusieurs_lignes_av
+	ec_espaces.fa, resources/test_fasta_complexe.fa,
+	src/file_reader.cpp:
+	Correction des méthodes permettant de récupérer les numéros de ligne et de
+	colonne du fichier en cours de lecture et amélioration du message en cas
+	d'erreur de traitement.
+	
+	Correction des fichiers de resources pour les tests.
+	
+	
+2025-02-11  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/sequence_biologique.cpp, src/sequence_biologique.h:
+	Ajout du support (partiel) et de la détection de fichiers contenant des
+	séquences d'ADN utilisant l'alphabet étendu.
+	
+	
+2025-02-11  DoccY <alban.mancheron@lirmm.fr>
+
 	* src/fasta_file_reader.h, src/fastq_file_reader.h,
 	src/file_reader.h, src/mon_prog.cpp, src/sequence_biologique.h:
 	Ajout de "gardiens" dans les fichiers d'entêtes afin de régler le problème lié

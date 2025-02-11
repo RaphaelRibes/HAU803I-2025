@@ -19,9 +19,11 @@ int main(int argc, char *argv[]) {
     return 1;
   }
 
+  FastaFileReader reader;
   for (int i = 1; i < argc; ++i) {
     cout << "Ouverture du fichier '" << argv[i] << "'" << endl;
-    FastaFileReader reader(argv[i]);
+    reader.open(argv[i]);
+    reader.setSequenceType(SequenceBiologique::EXTENDED_DNA);
     cout << "=> Fichier '" << reader.getFilename() << "' ouvert" << endl;
     while (reader.nextSequence()) {
       SequenceBiologique sb = reader.getCurrentSequence();
