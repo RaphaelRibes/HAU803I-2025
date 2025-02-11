@@ -55,25 +55,25 @@ class SequenceBiologique {
    * Construit une séquence biologique vide avec une description (pas
    * de molécule et donc pas séquence qualité associée).
    */
-  SequenceBiologique(std::string d);
+  SequenceBiologique(const std::string &d);
 
   /*
    * Construit une séquence biologique avec une description et un
    * contenu moléculaire (pas de séquence qualité associée).
    */
-  SequenceBiologique(std::string d, std::string s);
+  SequenceBiologique(const std::string &d, const std::string &s);
 
   /*
    * Construit une séquence biologique avec une description, un
    * contenu moléculaire et un séquence qualité associée.
    */
-  SequenceBiologique(std::string d, std::string s, std::string q);
+  SequenceBiologique(const std::string &d, const std::string &s, const std::string &q);
 
   /*
    * Remplace la description de l'instance par celle passée en
    * paramètre.
    */
-  void setDescription(std::string d);
+  void setDescription(const std::string &d);
 
   /*
    * Renvoie la description de la séquence biologique.
@@ -84,7 +84,7 @@ class SequenceBiologique {
    * Remplace la séquence moléculaire de l'instance par celle passée
    * en paramètre.
    */
-  void setSequence(std::string s);
+  void setSequence(const std::string &s);
 
   /*
    * Renvoie la séquence moléculaire de la séquence biologique.
@@ -95,7 +95,7 @@ class SequenceBiologique {
    * Remplace la séquence qualité de l'instance par celle passée
    * en paramètre.
    */
-  void setQuality(std::string q);
+  void setQuality(const std::string &q);
 
   /*
    * Renvoie la probabilité d'erreur associée à la molécule à la

@@ -10,7 +10,7 @@ FileReader::FileReader() {
   _line = _column = 0;
 }
 
-FileReader::FileReader(string filename) {
+FileReader::FileReader(const string &filename) {
   open(filename);
 }
 
@@ -23,7 +23,7 @@ void FileReader::_parseError(char c) {
        << " et à la colonne " << getColumn() << " mais n'était pas attendu." << endl;
 }
 
-void FileReader::open(string filename) {
+void FileReader::open(const string &filename) {
   close();
   _ifs.open(filename.c_str());
   if (_ifs) {
@@ -161,7 +161,7 @@ SequenceBiologique FileReader::getCurrentSequence() {
   return _sb;
 }
 
-char FileReader::getFirstVisibleChar(string filename) {
+char FileReader::getFirstVisibleChar(const string &filename) {
   ifstream ifs(filename.c_str());
   if(!ifs) return '\0';
   int prev_char = -1, cur_char = -1;

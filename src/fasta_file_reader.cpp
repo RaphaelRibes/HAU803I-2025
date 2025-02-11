@@ -3,11 +3,9 @@
 FastaFileReader::FastaFileReader() {
 }
 
-
-FastaFileReader::FastaFileReader(std::string filename) {
+FastaFileReader::FastaFileReader(const std::string &filename) {
   open(filename);
 }
-
 
 bool FastaFileReader::_isSequenceStart(char c) {
   return ((c == '>') || (c == ';'));

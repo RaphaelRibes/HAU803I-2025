@@ -42,7 +42,7 @@ public:
    *
    * Le paramètre fourni en entrée est le nom du fichier à analyser.
    */
-  FastaFileReader(std::string filename);
+  FastaFileReader(const std::string &filename);
 
   /*
    * Renvoie le format du fichier en cours de lecture.

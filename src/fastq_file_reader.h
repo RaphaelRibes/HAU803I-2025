@@ -41,7 +41,7 @@ public:
    *
    * Le paramètre fourni en entrée est le nom du fichier à analyser.
    */
-  FastqFileReader(std::string filename);
+  FastqFileReader(const std::string &filename);
 
   /*
    * Renvoie le format du fichier en cours de lecture.

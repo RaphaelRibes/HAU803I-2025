@@ -1,5 +1,16 @@
 2025-02-11  DoccY <alban.mancheron@lirmm.fr>
 
+	* src/fasta_file_reader.cpp, src/fasta_file_reader.h,
+	src/fastq_file_reader.h, src/file_reader.cpp, src/file_reader.h,
+	src/sequence_biologique.cpp, src/sequence_biologique.h:
+	Toutes les méthodes qui prennent en paramètre d'entrée une ou plusieurs
+	instances de `std::string` n'ont pas besoin de travailler sur des copies,
+	elles peuvent travailler sur les instances originales en garantissant que
+	celles-ci ne seront pas modifiées (`const std::string &`).
+	
+	
+2025-02-11  DoccY <alban.mancheron@lirmm.fr>
+
 	* src/mon_prog.cpp:
 	Voilà il suffit simplement de déclarer que `progname` est une référence sur
 	une instance constante de `string`.

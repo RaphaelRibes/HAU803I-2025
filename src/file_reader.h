@@ -96,7 +96,7 @@ public:
    *
    * Le paramètre fourni en entrée est le nom du fichier à analyser.
    */
-  FileReader(std::string filename);
+  FileReader(const std::string &filename);
 
   /*
    * Ouvre le fichier dont le nom est passé en paramètre.
@@ -104,7 +104,7 @@ public:
    * Si un fichier était préalablement ouvert, alors celui-ci sera
    * d'abord fermé.
    */
-  void open(std::string filename);
+  void open(const std::string &filename);
 
   /*
    * Ferme le fichier courant (et vide la séquence biologique en cours
@@ -180,7 +180,7 @@ public:
    * Si le caractère n'est pas en début de ligne ou si le fichier ne
    * peut-être ouvert, alors le caractère nul est retourné.
    */
-  static char getFirstVisibleChar(std::string filename);
+  static char getFirstVisibleChar(const std::string &filename);
 
 };
 

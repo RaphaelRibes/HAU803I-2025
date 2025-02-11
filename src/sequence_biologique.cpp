@@ -7,7 +7,7 @@ using namespace std;
 
 /// Fonctions "cachées"
 
-bool _checkType(string s, SequenceBiologique::Type t) {
+bool _checkType(const string &s, SequenceBiologique::Type t) {
   bool valid_type = true;
   if (t != SequenceBiologique::UNKNOWN) {
     size_t n = s.length();
@@ -20,7 +20,7 @@ bool _checkType(string s, SequenceBiologique::Type t) {
   return valid_type;
 }
 
-SequenceBiologique::Type _detectType(string s) {
+SequenceBiologique::Type _detectType(const string &s) {
   SequenceBiologique::Type t = SequenceBiologique::UNKNOWN;
   if (!s.empty()) {
     if (_checkType(s, SequenceBiologique::DNA)) {
@@ -49,28 +49,28 @@ SequenceBiologique::SequenceBiologique() {
   _type = _detectType(_sequence);
 }
 
-SequenceBiologique::SequenceBiologique(string d) {
+SequenceBiologique::SequenceBiologique(const string &d) {
   _description = d;
   _sequence = "";
   _quality = "";
   _type = _detectType(_sequence);
 }
 
-SequenceBiologique::SequenceBiologique(string d, string s) {
+SequenceBiologique::SequenceBiologique(const string &d, const string &s) {
   _description = d;
   _sequence = s;
   _quality = "";
   _type = _detectType(_sequence);
 }
 
-SequenceBiologique::SequenceBiologique(string d, string s, string q) {
+SequenceBiologique::SequenceBiologique(const string &d, const string &s, const string &q) {
   _description = d;
   _sequence = s;
   _quality = q;
   _type = _detectType(_sequence);
 }
 
-void SequenceBiologique::setDescription(string d) {
+void SequenceBiologique::setDescription(const string &d) {
   _description = d;
 }
 
@@ -78,7 +78,7 @@ string SequenceBiologique::getDescription() {
   return _description;
 }
 
-void SequenceBiologique::setSequence(string s) {
+void SequenceBiologique::setSequence(const string &s) {
   _sequence = s;
   if ((_type == UNKNOWN) || !_checkType(s, _type)) {
     _type = _detectType(_sequence);
@@ -89,7 +89,7 @@ string SequenceBiologique::getSequence() {
   return _sequence;
 }
 
-void SequenceBiologique::setQuality(string q) {
+void SequenceBiologique::setQuality(const string &q) {
   _quality = q;
 }
 
