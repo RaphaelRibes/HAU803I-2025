@@ -1,47 +1,120 @@
 #include <string>
 
+/*
+ * Représentation d'une séquence biologique.
+ */
 class SequenceBiologique {
 
  public:
 
+  /*
+   * Type de séquences biologiques.
+   */
   enum Type {
-    UNKNOWN,
-    DNA,
-    RNA,
-    AMINO_ACID
+    UNKNOWN,       /* Inconnu                             */
+    DNA,           /* Séquence d'ADN                      */
+    RNA,           /* Séquence d'ARN                      */
+    AMINO_ACID     /* séquence proteique (acides aminés)  */
   };
 
  private:
 
+  /*
+   * La description de la séquence biologique.
+   */
   std::string _description;
+
+  /*
+   * La séquence moléculaire de la séquence biologique.
+   */
   std::string _sequence;
+
+  /*
+   * La séquence qualité (score Phred) associée à chaque molécule.
+   */
   std::string _quality;
+
+  /*
+   * Le type de séquence biologique.
+   */
   Type _type;
 
  public:
 
+  /*
+   * Construit une séquence biologique vide (pas de description, pas
+   * de molécule et donc pas séquence qualité associée).
+   */
   SequenceBiologique();
 
+  /*
+   * Construit une séquence biologique vide avec une description (pas
+   * de molécule et donc pas séquence qualité associée).
+   */
   SequenceBiologique(std::string d);
 
+  /*
+   * Construit une séquence biologique avec une description et un
+   * contenu moléculaire (pas de séquence qualité associée).
+   */
   SequenceBiologique(std::string d, std::string s);
 
+  /*
+   * Construit une séquence biologique avec une description, un
+   * contenu moléculaire et un séquence qualité associée.
+   */
   SequenceBiologique(std::string d, std::string s, std::string q);
 
+  /*
+   * Remplace la description de l'instance par celle passée en
+   * paramètre.
+   */
   void setDescription(std::string d);
+
+  /*
+   * Renvoie la description de la séquence biologique.
+   */
   std::string getDescription();
 
+  /*
+   * Remplace la séquence moléculaire de l'instance par celle passée
+   * en paramètre.
+   */
   void setSequence(std::string s);
+
+  /*
+   * Renvoie la séquence moléculaire de la séquence biologique.
+   */
   std::string getSequence();
 
+  /*
+   * Remplace la séquence qualité de l'instance par celle passée
+   * en paramètre.
+   */
   void setQuality(std::string q);
+
+  /*
+   * Renvoie la probabilité d'erreur associée à la molécule à la
+   * position donnée en paramètre.
+   */
   double getProbabilityOfError(size_t p);
 
+  /*
+   * Remplace le type de la séquence biologique par celui passé en
+   * paramètre.
+   */
   void setType(Type t);
+
+  /*
+   * Renvoie le type de la séquence la séquence biologique.
+   */
   Type getType();
 
+  /*
+   * Efface toutes les informations de la séquence biologique.
+   */
   void clear();
-  
+
 };
 
 // Local Variables:

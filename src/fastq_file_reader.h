@@ -1,8 +1,12 @@
 #include "file_reader.h"
 
+/*
+ * Classe dédiée à la lecture de fichiers au format Fastq.
+ */
 class FastqFileReader: public FileReader {
 
 protected:
+
   /*
    * Renvoie vrai si le caractère passé en paramètre est un caractère
    * de début de nouvelle séquence (donc '@').
@@ -21,7 +25,7 @@ protected:
   virtual void _parseQuality();
 
 public:
-  
+
   /*
    * Construit un lecteur de fichier contenant des séquences
    * biologiques au format fastq.
@@ -35,6 +39,11 @@ public:
    * Le paramètre fourni en entrée est le nom du fichier à analyser.
    */
   FastqFileReader(std::string filename);
+
+  /*
+   * Renvoie le format du fichier en cours de lecture.
+   */
+  virtual Format getFormat();
 
 };
 

@@ -1,14 +1,50 @@
-#include <fstring>
+#include <fstream>
 #include <string>
 
+#include "sequence_biologique.h"
+
+/*
+ * Classe abstraite facilitant la lecture des fichiers de séquences
+ * biologiques.
+ */
 class FileReader {
+
+public:
+
+  /*
+   * Les différents formats (gérés par les classes filles).
+   */
+  enum Format {
+    UNKNOWN, /* Format de fichier inconnu. */
+    FASTA,   /* Fichier au format Fasta.   */
+    FASTQ    /* Fichier au format Fastq.   */
+  };
 
 private:
 
+  /*
+   * La séquence biologique courante.
+   */
   SequenceBiologique _sb;
+
+  /*
+   * Le nom du fichier en cours de lecture (vide si aucun fichier).
+   */
   std::string _filename;
+
+  /*
+   * Le flux de lecture du fichier.
+   */
   std::ifstream _ifs;
+
+  /*
+   * Le numéro de la ligne en cours de lecture (à partir de 0)
+   */
   size_t _line;
+
+  /*
+   * Le numéro de la colonne en cours de lecture (à partir de 0)
+   */
   size_t _column;
 
   /*
@@ -42,9 +78,9 @@ protected:
    * Cette méthode doit être surchargée par toute classe fille.
    */
   virtual void _parseQuality() = 0;
-  
-public
-:
+
+public:
+
   /*
    * Construit un lecteur de fichier contenant des séquences
    * biologiques.
