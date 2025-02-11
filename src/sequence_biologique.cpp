@@ -12,6 +12,25 @@ bool _isDNA(char c) {
   return ((c == 'A') || (c == 'C') ||(c == 'G') ||(c == 'T'));
 }
 
+bool _isExtendedDNA(char c) {
+  c = toupper(c);
+  return (// A[denine], C[ytosine], G[uanine], T[hymine]
+          (c == 'A') || (c == 'C') ||(c == 'G') ||(c == 'T')
+          // [pu]R[ines] (A et G), [p]Y[rimidines] (C et T)
+          || (c == 'R') || (c == 'Y')
+          // Liaisons faibles (W[eak] ; A et T), Liaisons fortes (S[trong] ; C et G)
+          || (c == 'W') || (c == 'S')
+          // Cétones (K[eto] ; G et T), [a]M[ine] (A et C)
+          || (c == 'K') || (c == 'M')
+          // Tout sauf A (donc B), tout sauf C (donc D), tout sauf G (donc H),
+          // tout sauf T (pas U parce que c'est l'U[racile], donc V).
+          || (c == 'B') || (c == 'D') || (c == 'H') || (c == 'V')
+          // Tous ([a]N[y])
+          || (c == 'N')
+          // Aucun
+          || (c == '-') || (c == '.'));
+}
+
 bool _isRNA(char c) {
   c = toupper(c);
   return ((c == 'A') || (c == 'C') ||(c == 'G') ||(c == 'U'));
@@ -35,7 +54,10 @@ bool _checkType(string s, SequenceBiologique::Type t) {
     while (valid_type && (i < n)) {
       switch (t) {
       case SequenceBiologique::DNA:
-        valid_type = _isDNA(s[i]);
+        valid_type = _isExtendedDNA(s[i]);
+        break;
+      case SequenceBiologique::EXTENDED_DNA:
+        valid_type = _isExtendedDNA(s[i]);
         break;
       case SequenceBiologique::RNA:
         valid_type = _isRNA(s[i]);
@@ -144,6 +166,8 @@ void SequenceBiologique::setType(SequenceBiologique::Type t) {
     switch (t) {
     case DNA:
       cerr << "d'ADN"; break;
+    case EXTENDED_DNA:
+      cerr << "d'ADN (alphabet étendu)"; break;
     case RNA:
       cerr << "d'ARN"; break;
     case AMINO_ACID:

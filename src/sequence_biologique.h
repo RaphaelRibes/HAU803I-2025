@@ -16,6 +16,7 @@ class SequenceBiologique {
   enum Type {
     UNKNOWN,       /* Inconnu                             */
     DNA,           /* Séquence d'ADN                      */
+    EXTENDED_DNA,  /* Séquence d'ADN avec alphabet étendu */
     RNA,           /* Séquence d'ARN                      */
     AMINO_ACID     /* séquence proteique (acides aminés)  */
   };
