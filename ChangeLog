@@ -1,5 +1,29 @@
 2025-02-11  DoccY <alban.mancheron@lirmm.fr>
 
+	* src/fasta_file_reader.h, src/fastq_file_reader.h,
+	src/file_reader.h, src/mon_prog.cpp, src/sequence_biologique.h:
+	Ajout de "gardiens" dans les fichiers d'entêtes afin de régler le problème lié
+	aux inclusions multiples.
+	
+	
+2025-02-11  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/Makefile, src/fasta_file_reader.cpp, src/file_reader.cpp,
+	src/mon_prog.cpp:
+	Implémentation de la classe abstraite `FileReader`.
+	Implémentation de la classe fille `FastaFileReader` (en reprenant
+	principalement le code de la fonction `lireFichier()` qui était dans le
+	fichier `mon_prog.cpp`.
+	Mise à jour du `Makefile` afin d'intégrer ces modifications.
+	
+	Nous sommes (pour l'instant) obligé de commenter les inclusions de
+	`"file_reader.h"` et `"sequence_biologique.h"` sans quoi le compilateur se
+	plaint que les classes sont redéfinies plusieurs fois (et refuse de générer
+	un exécutable).
+	
+	
+2025-02-11  DoccY <alban.mancheron@lirmm.fr>
+
 	* src/file_reader.h:
 	Ajout de méthodes en lecture pour la classe `FileReader` permettant d'accéder
 	au nom du fichier ainsi qu'aux numéros de ligne et de colonne.

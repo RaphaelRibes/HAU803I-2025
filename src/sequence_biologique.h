@@ -1,3 +1,6 @@
+#ifndef __SEQUENCE_BIOLOGIQUE_H__
+#define __SEQUENCE_BIOLOGIQUE_H__
+
 #include <string>
 
 /*
@@ -116,6 +119,8 @@ class SequenceBiologique {
   void clear();
 
 };
+
+#endif
 
 // Local Variables:
 // mode: c++

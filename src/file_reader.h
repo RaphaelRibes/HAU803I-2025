@@ -1,3 +1,6 @@
+#ifndef __FILE_READER_H__
+#define __FILE_READER_H__
+
 #include <fstream>
 #include <string>
 
@@ -160,6 +163,8 @@ public:
   static char getFirstVisibleChar(std::string filename);
 
 };
+
+#endif
 
 // Local Variables:
 // mode: c++

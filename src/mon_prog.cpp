@@ -1,7 +1,7 @@
 #include <iostream>
 
-//#include "sequence_biologique.h"
-//#include "file_reader.h"
+#include "sequence_biologique.h"
+#include "file_reader.h"
 #include "fasta_file_reader.h"
 
 using namespace std;

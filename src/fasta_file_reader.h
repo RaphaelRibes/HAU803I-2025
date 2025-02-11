@@ -1,3 +1,6 @@
+#ifndef __FASTA_FILE_READER_H__
+#define __FASTA_FILE_READER_H__
+
 #include "file_reader.h"
 
 /*
@@ -47,6 +50,8 @@ public:
   virtual Format getFormat();
 
 };
+
+#endif
 
 // Local Variables:
 // mode: c++
