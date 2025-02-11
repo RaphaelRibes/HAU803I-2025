@@ -102,12 +102,40 @@ public:
    * d'abord fermé.
    */
   void open(std::string filename);
-  
+
   /*
    * Ferme le fichier courant (et vide la séquence biologique en cours
    * de lecture le cas échéant).
    */
   void close();
+
+  /*
+   * Renvoie le nom du fichier en cours de lecture (ou la chaîne vide
+   * si aucun fichier n'est ouvert).
+   */
+  std::string getFilename();
+
+  /*
+   * Renvoie le numéro de la ligne en cours de lecture dans le fichier
+   * (en commençant à la ligne 1).
+   *
+   * Cette méthode renvoit 0 si aucun fichier n'est ouvert.
+   */
+  size_t getLine();
+
+  /*
+   * Renvoie le numéro de la colonne en cours de lecture dans le fichier
+   * (en commençant à la colonne 1).
+   *
+   * Cette méthode renvoit 0 si aucun fichier n'est ouvert.
+   */
+  size_t getColumn();
+
+  /*
+   * Renvoie le format du fichier en cours de lecture (UNKNOWN) sauf
+   * si celle-ci a été surchargée par la classe fille.
+   */
+  virtual Format getFormat();
 
   /*
    * Charge la prochaine séquence en mémoire.
@@ -123,7 +151,16 @@ public:
    */
   SequenceBiologique getCurrentSequence();
 
+  /*
+   * Récupère le premier caractère visible du fichier passé en paramètre.
+   *
+   * Si le caractère n'est pas en début de ligne ou si le fichier ne
+   * peut-être ouvert, alors le caractère nul est retourné.
+   */
+  static char getFirstVisibleChar(std::string filename);
+
 };
+
 // Local Variables:
 // mode: c++
 // End:

@@ -1,3 +1,22 @@
+2025-02-11  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/file_reader.h:
+	Ajout de méthodes en lecture pour la classe `FileReader` permettant d'accéder
+	au nom du fichier ainsi qu'aux numéros de ligne et de colonne.
+	
+	Ajout d'une méthode statique (une méthode rattachée à la classe et qui ne
+	dépend pas d'une instance) afin de récupérer le premier caractère visible en
+	première colonne d'un fichier dont le nom est passé en paramètre (cette méthode
+	servira à détecter le format de fichier).
+	
+	
+2025-02-11  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/fasta_file_reader.h, src/fastq_file_reader.h,
+	src/file_reader.h, src/sequence_biologique.h:
+	Ajout de commentaires.
+	
+	
 2025-02-10  DoccY <alban.mancheron@lirmm.fr>
 
 	* src/fasta_file_reader.h, src/fastq_file_reader.h,
