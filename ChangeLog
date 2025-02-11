@@ -1,5 +1,12 @@
 2025-02-11  DoccY <alban.mancheron@lirmm.fr>
 
+	* src/fasta_file_reader.cpp, src/fasta_file_reader.h,
+	src/fastq_file_reader.h, src/file_reader.cpp, src/file_reader.h:
+	Simplification de l'écriture du code en utilisant des paramètres avec valeurs par défaut.
+	
+	
+2025-02-11  DoccY <alban.mancheron@lirmm.fr>
+
 	* .gitignore:
 	Interdiction de suivre un fichier ChangeLog dans un sous-répertoire (ça c'est pour moi).
 	

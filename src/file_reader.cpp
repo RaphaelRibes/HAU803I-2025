@@ -5,11 +5,6 @@
 
 using namespace std;
 
-FileReader::FileReader() {
-  _filename = "";
-  _line = _column = 0;
-}
-
 FileReader::FileReader(const string &filename) {
   open(filename);
 }
@@ -25,11 +20,13 @@ void FileReader::_parseError(char c) {
 
 void FileReader::open(const string &filename) {
   close();
-  _ifs.open(filename.c_str());
-  if (_ifs) {
-    _filename = filename;
-  } else {
-    close();
+  if (!filename.empty()) {
+    _ifs.open(filename.c_str());
+    if (_ifs) {
+      _filename = filename;
+    } else {
+      close();
+    }
   }
 }
 

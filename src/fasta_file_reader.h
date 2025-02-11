@@ -33,16 +33,11 @@ public:
   /*
    * Construit un lecteur de fichier contenant des séquences
    * biologiques au format fasta.
-   */
-  FastaFileReader();
-
-  /*
-   * Construit un lecteur de fichier contenant des séquences
-   * biologiques au format fasta.
    *
-   * Le paramètre fourni en entrée est le nom du fichier à analyser.
+   * Le paramètre fourni en entrée est le nom du fichier à analyser
+   * (s'il existe).
    */
-  FastaFileReader(const std::string &filename);
+  FastaFileReader(const std::string &filename = "");
 
   /*
    * Renvoie le format du fichier en cours de lecture.

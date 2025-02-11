@@ -87,16 +87,11 @@ public:
   /*
    * Construit un lecteur de fichier contenant des séquences
    * biologiques.
-   */
-  FileReader();
-
-  /*
-   * Construit un lecteur de fichier contenant des séquences
-   * biologiques.
    *
-   * Le paramètre fourni en entrée est le nom du fichier à analyser.
+   * Le paramètre fourni en entrée est le nom du fichier à analyser
+   * (s'il existe).
    */
-  FileReader(const std::string &filename);
+  FileReader(const std::string &filename = "");
 
   /*
    * Ouvre le fichier dont le nom est passé en paramètre.

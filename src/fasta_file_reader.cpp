@@ -1,8 +1,5 @@
 #include "fasta_file_reader.h"
 
-FastaFileReader::FastaFileReader() {
-}
-
 FastaFileReader::FastaFileReader(const std::string &filename) {
   open(filename);
 }

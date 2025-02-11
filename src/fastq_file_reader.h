@@ -32,16 +32,11 @@ public:
   /*
    * Construit un lecteur de fichier contenant des séquences
    * biologiques au format fastq.
-   */
-  FastqFileReader();
-
-  /*
-   * Construit un lecteur de fichier contenant des séquences
-   * biologiques au format fastq.
    *
-   * Le paramètre fourni en entrée est le nom du fichier à analyser.
+   * Le paramètre fourni en entrée est le nom du fichier à analyser
+   * (s'il existe).
    */
-  FastqFileReader(const std::string &filename);
+  FastqFileReader(const std::string &filename = "");
 
   /*
    * Renvoie le format du fichier en cours de lecture.
