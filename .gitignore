@@ -1,4 +1,5 @@
 src/mon_prog
 src/*.o
+src/.dep
 */ChangeLog
 *~
