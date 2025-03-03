@@ -65,7 +65,7 @@ DEPDIR = .dep
 ######################
 
 # Définit la variable contenant tous les programmes à générer par défaut
-PROGS = mon_prog
+PROGS = mon_prog table_suffixes
 
 # Sources du programme mon_prog
 mon_prog_SOURCES =				\
@@ -73,6 +73,10 @@ mon_prog_SOURCES =				\
   sequence_biologique.cpp sequence_biologique.h	\
   file_reader.cpp file_reader.h			\
   fasta_file_reader.cpp fasta_file_reader.h
+
+# Sources du programme table_suffixes
+table_suffixes_SOURCES =			\
+  table_suffixes.cpp
 
 
 #################################

@@ -1,4 +1,5 @@
 src/mon_prog
+src/table_suffixes
 src/*.o
 src/.dep
 */ChangeLog
