@@ -6,21 +6,32 @@
 
 using namespace std;
 
-void afficheTableSuffixes(const vector<string> &sa) {
+struct SuffixComparator {
+  const string &ref;
+  SuffixComparator(const string &r): ref(r) {
+  }
+
+  bool operator()(size_t i, size_t j) {
+    return (ref.substr(i) < ref.substr(j));
+  }
+};
+
+void afficheTableSuffixes(const vector<size_t> &sa, const string &ref) {
   cout << " - <mot vide>" << endl;
   for (size_t i = 0; i < sa.size(); ++i) {
-    cout << " - " << i << ": '" << sa[i] << "'" << endl;
+    cout << " - " << i << ": " << sa[i] << " ('" << ref.substr(sa[i]) << "')" << endl;
   }
 }
 
 void tableSuffixes(const string &s) {
-  vector<string> sa;
+  vector<size_t> sa;
   for (size_t i = 0; i < s.size(); ++i) {
-    sa.push_back(s.substr(i));
+    sa.push_back(i);
   }
-  sort(sa.begin(), sa.end());
+  SuffixComparator comp(s);
+  sort(sa.begin(), sa.end(), comp);
   cout << "Table des suffixes de '" << s << "' :" << endl;
-  afficheTableSuffixes(sa);  
+  afficheTableSuffixes(sa, s);
 }
 
 int main(int argc, char **argv) {
