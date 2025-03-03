@@ -7,8 +7,9 @@
 using namespace std;
 
 void afficheTableSuffixes(const vector<string> &sa) {
+  cout << " - <mot vide>" << endl;
   for (size_t i = 0; i < sa.size(); ++i) {
-    cout << i << ": '" << sa[i] << "'" << endl;
+    cout << " - " << i << ": '" << sa[i] << "'" << endl;
   }
 }
 
