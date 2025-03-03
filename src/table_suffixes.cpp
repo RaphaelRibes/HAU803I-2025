@@ -39,7 +39,11 @@ struct SuffixComparator {
 void afficheTableSuffixes(const vector<size_t> &sa, const string &ref) {
   cout << " - <mot vide>" << endl;
   for (size_t i = 0; i < sa.size(); ++i) {
-    cout << " - " << i << ": " << sa[i] << " ('" << ref.substr(sa[i]) << "')" << endl;
+    cout << " - " << i << ": " << sa[i] << " ('";
+    for (size_t p = sa[i]; p < ref.size(); ++p) {
+      cout << ref[p];
+    }
+    cout << "')" << endl;
   }
 }
 
