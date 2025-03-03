@@ -162,7 +162,7 @@ char FileReader::getFirstVisibleChar(const string &filename) {
   ifstream ifs(filename.c_str());
   if(!ifs) return '\0';
   int prev_char = -1, cur_char = -1;
-  while (ifs && (cur_char < 32)) {
+  while (ifs && (cur_char <= 32)) {
     prev_char = cur_char;
     cur_char = ifs.get();
   }
