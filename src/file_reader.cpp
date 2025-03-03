@@ -5,7 +5,8 @@
 
 using namespace std;
 
-FileReader::FileReader(const string &filename) {
+FileReader::FileReader(const string &filename):
+  _filename(), _ifs(), _line(0), _column(0) {
   open(filename);
 }
 

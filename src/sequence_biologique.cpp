@@ -41,12 +41,12 @@ SequenceBiologique::Type _detectType(const string &s) {
 
 /// Fin des fonctions cachées
 
-SequenceBiologique::SequenceBiologique(const string &d, const string &s, const string &q) {
-  _description = d;
-  _sequence = s;
-  _quality = q;
-  _type = _detectType(_sequence);
-}
+SequenceBiologique::SequenceBiologique(const string &d, const string &s, const string &q):
+  _description(d),
+  _sequence(s),
+  _quality(q),
+  _type(_detectType(_sequence))
+{}
 
 void SequenceBiologique::setDescription(const string &d) {
   _description = d;
