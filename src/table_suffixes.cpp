@@ -12,7 +12,27 @@ struct SuffixComparator {
   }
 
   bool operator()(size_t i, size_t j) {
-    return (ref.substr(i) < ref.substr(j));
+    int res = 0;
+    size_t n = ref.size();
+    while ((res == 0) && (i < n) && (j < n)) {
+      if (ref[i] < ref[j]) {
+        res = -1;
+      } else {
+        if (ref[i] > ref[j]) {
+          res = 1;
+        }
+      }
+      ++i;
+      ++j;
+    }
+    if (res == 0) {
+      if (i == n) {
+        res = -1;
+      } else {
+        res = 1;
+      }
+    }
+    return (res <= 0);
   }
 };
 
