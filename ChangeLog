@@ -1,5 +1,12 @@
 2025-03-17  DoccY <alban.mancheron@lirmm.fr>
 
+	* src/Makefile, src/encodage_binaire.cpp, src/encoded_sequence.cpp,
+	src/encoded_sequence.h:
+	Ajout de la séquence encodée (non terminée).
+	
+	
+2025-03-17  DoccY <alban.mancheron@lirmm.fr>
+
 	* src/Makefile, src/suffix_array.cpp, src/suffix_array.h,
 	src/table_suffixes.cpp:
 	Ajout de la table de suffixes(+LCP) sous forme de classe.

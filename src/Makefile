@@ -65,7 +65,7 @@ DEPDIR = .dep
 ######################
 
 # Définit la variable contenant tous les programmes à générer par défaut
-PROGS = mon_prog table_suffixes
+PROGS = mon_prog table_suffixes encodage_binaire
 
 # Sources du programme mon_prog
 mon_prog_SOURCES =				\
@@ -79,6 +79,10 @@ table_suffixes_SOURCES =			\
   suffix_array.cpp suffix_array.h		\
   table_suffixes.cpp
 
+# Sources du programme encodage_binaire
+encodage_binaire_SOURCES =			\
+  encoded_sequence.cpp encoded_sequence.h	\
+  encodage_binaire.cpp
 
 #################################
 # Calcul de la cible par défaut #
