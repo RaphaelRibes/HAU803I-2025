@@ -43,7 +43,7 @@
 ###################################
 
 # Sous-répertoires pour lesquels il faut exécuter la commande make
-SUBDIRS = src resources
+SUBDIRS = src doc resources
 
 # Masquage des commandes de compilation
 # Il suffit de commenter cette ligne ou d'invoquer make avec l'argument MSQ="" pour voir apparaîre les commandes.

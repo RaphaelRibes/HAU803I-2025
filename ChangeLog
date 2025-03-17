@@ -1,3 +1,52 @@
+2025-03-17  DoccY <alban.mancheron@lirmm.fr>
+
+	* .gitignore, Makefile, doc/Doxyfile, doc/Makefile:
+	Ajout de la génération automatique de la documentation.
+	
+	
+2025-03-03  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/fasta_file_reader.cpp, src/file_reader.cpp,
+	src/sequence_biologique.cpp:
+	Constructeurs avec paramètres instanciés aussitôt.
+	
+	
+2025-03-03  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/table_suffixes.cpp:
+	Optimisation mémoire lors de l'affichage de la table des suffixes.
+	
+	
+2025-03-03  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/table_suffixes.cpp:
+	Modification de la methode de comparaison (opérateur foncteur) afin de ne pas construire bêtement les suffixes complets.
+	
+	
+2025-03-03  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/table_suffixes.cpp:
+	Remplacement de la table des suffixes explicite (string) par des suffixes implicites (size_t).
+	
+	
+2025-03-03  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/table_suffixes.cpp:
+	Ajout de l'affichage du mot vide (et de tirets qui font joli).
+	
+	
+2025-03-03  DoccY <alban.mancheron@lirmm.fr>
+
+	* .gitignore, src/Makefile, src/table_suffixes.cpp:
+	Ma première table des suffixes (pas optimale du tout).
+	
+	
+2025-03-03  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/file_reader.cpp:
+	BugFix: Le premier caractère visible est celui après l'espace (code 32).
+	
+	
 2025-02-11  DoccY <alban.mancheron@lirmm.fr>
 
 	* .gitignore:
