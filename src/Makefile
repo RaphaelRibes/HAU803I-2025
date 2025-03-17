@@ -76,6 +76,7 @@ mon_prog_SOURCES =				\
 
 # Sources du programme table_suffixes
 table_suffixes_SOURCES =			\
+  suffix_array.cpp suffix_array.h		\
   table_suffixes.cpp
 
 
