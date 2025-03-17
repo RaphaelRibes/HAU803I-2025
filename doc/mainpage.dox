@@ -1,0 +1,122 @@
+/*****************************************************************************
+* Copyright 2024-2025 -- Alban Mancheron                                     *
+*                                                                            *
+* Author: Alban Mancheron <alban.mancheron@umontpellier.fr>                  *
+*                                                                            *
+******************************************************************************
+*                                                                            *
+* Ce logiciel est un programme informatique servant à illustrer les concepts *
+* de DevOps vus dans le cadre de l'UE HAU803I.                               *
+*                                                                            *
+* Ce logiciel est régi par la licence CeCILL soumise au droit français et    *
+* respectant les principes de diffusion des logiciels libres. Vous pouvez    *
+* utiliser, modifier et/ou redistribuer ce programme sous les conditions     *
+* de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA     *
+* sur le site "http://www.cecill.info".                                      *
+*                                                                            *
+* En contrepartie de l'accessibilité au code source et des droits de copie,  *
+* de modification et de redistribution accordés par cette licence, il n'est  *
+* offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,  *
+* seule une responsabilité restreinte pèse sur l'auteur du programme,  le    *
+* titulaire des droits patrimoniaux et les concédants successifs.            *
+*                                                                            *
+* A cet égard  l'attention de l'utilisateur est attirée sur les risques      *
+* associés au chargement,  à l'utilisation,  à la modification et/ou au      *
+* développement et à la reproduction du logiciel par l'utilisateur étant     *
+* donné sa spécificité de logiciel libre, qui peut le rendre complexe à      *
+* manipuler et qui le réserve donc à des développeurs et des professionnels  *
+* avertis possédant  des  connaissances  informatiques approfondies.  Les    *
+* utilisateurs sont donc invités à charger  et  tester  l'adéquation  du     *
+* logiciel à leurs besoins dans des conditions permettant d'assurer la       *
+* sécurité de leurs systèmes et ou de leurs données et, plus généralement,   *
+* à l'utiliser et l'exploiter dans les mêmes conditions de sécurité.         *
+*                                                                            *
+* Le fait que vous puissiez accéder à cet en-tête signifie que vous avez     *
+* pris connaissance de la licence CeCILL, et que vous en avez accepté les    *
+* termes.                                                                    *
+*                                                                            *
+*****************************************************************************/
+
+/**
+ * \mainpage HAU803I -- DevOps avancé
+ *
+ * \section examples Fichiers d'exemples
+ *
+ * Plusieurs fichiers d'exemples sont fournis afin de tester la
+ * lecture de fichiers au format FASTA:
+ *
+ * - Fichiers corrects:
+ *   - Fichier \ref test_fasta_simple.fa
+ *   - Fichier \ref test_fasta_simple_point_virgule.fa
+ *   - Fichier \ref test_fasta_simple_plusieurs_sequences.fa
+ *   - Fichier \ref test_fasta_simple_plusieurs_sequences_plusieurs_lignes.fa
+ * - Fichiers avec des erreurs récupérables:
+ *   - Fichier \ref test_fasta_complexe.fa
+ *   - Fichier \ref test_fasta_ambigu_plusieurs_sequences_plusieurs_lignes_avec_espaces.fa
+ *   - Fichier \ref test_fasta_pollue.fa
+ *   - Fichier \ref test_fasta_tux.fa
+ * - Fichiers avec des erreurs non-récupérables:
+ *   - Fichier \ref test_fasta_incorrect_sans_entete.fa
+ *   - Fichier \ref test_fasta_incorrect_debut_sequence.fa
+ *   - Fichier \ref test_fasta_incorrect_debut_sequence_2.fa
+ *
+ * \section readme Fichier README
+ *
+ * \include README.md
+ *
+ * \section mentions_legales Mentions légales
+ *
+ * \author Alban Mancheron
+ *
+ * \version Package Version: 0.0.0
+ *
+ * \date 2024-2025
+ *
+ * \copyright Licence CeCILL
+ *
+ * Ce logiciel est un programme informatique servant à illustrer les concepts
+ * de DevOps vus dans le cadre de l'UE HAU803I.
+ *
+ * Ce logiciel est régi par la licence CeCILL soumise au droit français et
+ * respectant les principes de diffusion des logiciels libres. Vous pouvez
+ * utiliser, modifier et/ou redistribuer ce programme sous les conditions
+ * de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA
+ * sur le site http://www.cecill.info.
+ *
+ * En contrepartie de l'accessibilité au code source et des droits de copie,
+ * de modification et de redistribution accordés par cette licence, il n'est
+ * offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
+ * seule une responsabilité restreinte pèse sur l'auteur du programme,  le
+ * titulaire des droits patrimoniaux et les concédants successifs.
+ *
+ * A cet égard  l'attention de l'utilisateur est attirée sur les risques
+ * associés au chargement,  à l'utilisation,  à la modification et/ou au
+ * développement et à la reproduction du logiciel par l'utilisateur étant
+ * donné sa spécificité de logiciel libre, qui peut le rendre complexe à
+ * manipuler et qui le réserve donc à des développeurs et des professionnels
+ * avertis possédant  des  connaissances  informatiques approfondies.  Les
+ * utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
+ * logiciel à leurs besoins dans des conditions permettant d'assurer la
+ * sécurité de leurs systèmes et ou de leurs données et, plus généralement,
+ * à l'utiliser et l'exploiter dans les mêmes conditions de sécurité.
+ *
+ * Le fait que vous puissiez accéder à cet en-tête signifie que vous avez
+ * pris connaissance de la licence CeCILL, et que vous en avez accepté les
+ * termes.
+ *
+ * \example test_fasta_simple.fa
+ * \example test_fasta_simple_point_virgule.fa
+ * \example test_fasta_simple_plusieurs_sequences.fa
+ * \example test_fasta_simple_plusieurs_sequences_plusieurs_lignes.fa
+ * \example test_fasta_complexe.fa
+ * \example test_fasta_ambigu_plusieurs_sequences_plusieurs_lignes_avec_espaces.fa
+ * \example test_fasta_pollue.fa
+ * \example test_fasta_tux.fa
+ * \example test_fasta_incorrect_sans_entete.fa
+ * \example test_fasta_incorrect_debut_sequence.fa
+ * \example test_fasta_incorrect_debut_sequence_2.fa
+ */
+
+// Local Variables:
+// mode: c++
+// End:
