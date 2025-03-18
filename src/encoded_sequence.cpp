@@ -57,20 +57,42 @@ uint8_t EncodedSequence::_charToNucleotide(char nucl) {
           :(((nucl == 'c') || (nucl == 'C'))
             ? 1
             : (((nucl == 'g') || (nucl == 'G'))
-             ? 2
+               ? 2
                : (((nucl == 't') || (nucl == 'T') || (nucl == 'u') || (nucl == 'U'))
-              ? 3
-              : random() % 4))));
+                  ? 3
+                  : random() % 4))));
 }
 
-char _nucleotideToChar(uint8_t nucl) {
-  return (((nucl == 0)
+char EncodedSequence::_nucleotideToChar(uint8_t nucl) {
+  return ((nucl == 0)
           ? 'A'
-           :((nucl == 1)
-          ? 'C'
-             :((nucl == 2)
-          ? 'G'
-               :((nucl == 3)
-          ? 'T'
-                 : 'N')));
+          :((nucl == 1)
+            ? 'C'
+            :((nucl == 2)
+              ? 'G'
+              :((nucl == 3)
+                ? 'T'
+                : 'N'))));
 }
+
+EncodedSequence::EncodedSequence(const std::string &sequence) {
+}
+
+void EncodedSequence::print(std::ostream &os = std::cout) const {
+}
+
+bool EncodedSequence::empty() const {
+}
+
+char EncodedSequence::at(size_t p) const {
+}
+
+size_t EncodedSequence::length() const {
+}
+
+void EncodedSequence::set(size_t p, char nucl) {
+}
+
+void EncodedSequence::push_back(char nucl) {
+}
+
