@@ -1,5 +1,11 @@
 2025-03-18  DoccY <alban.mancheron@lirmm.fr>
 
+	* src/encoded_sequence.h:
+	Correction dans la documentation automatique.
+	
+	
+2025-03-18  DoccY <alban.mancheron@lirmm.fr>
+
 	* src/encodage_binaire.cpp, src/encoded_sequence.cpp,
 	src/encoded_sequence.h:
 	Ajout des méthodes front() et back() permettant d'accéder aux premier et dernier nucléotides de la séquence.

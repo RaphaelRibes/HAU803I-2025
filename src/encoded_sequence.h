@@ -194,7 +194,7 @@ public:
   /**
    * Renvoie le premier nucléotide de la séquence.
    *
-   * \param Cette méthode renvoie le premier nucléotide de la séquence
+   * \return Cette méthode renvoie le premier nucléotide de la séquence
    * ou le caractère nul si la séquence est vide.
    */
   char front() const;
@@ -202,7 +202,7 @@ public:
   /**
    * Renvoie le dernier nucléotide de la séquence.
    *
-   * \param Cette méthode renvoie le dernier nucléotide de la séquence
+   * \return Cette méthode renvoie le dernier nucléotide de la séquence
    * ou le caractère nul si la séquence est vide.
    */
   char back() const;
