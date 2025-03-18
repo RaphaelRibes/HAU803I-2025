@@ -208,3 +208,6 @@ void EncodedSequence::push_back(char nucl) {
   ++_n;
 }
 
+size_t EncodedSequence::capacity() const {
+  return _capacity * 4;
+}
