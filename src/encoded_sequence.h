@@ -153,9 +153,43 @@ public:
   /**
    * Ajoute le nucléotide à la fin de la séquence.
    *
+   * \note Si le tableau d'octets représentant la séquence est
+   * complétement rempli avant l'ajout du nucléotide, alors un nouveau
+   * tableau sera alloué (du double de la taille actuelle ou de 1
+   * octet si le tableau est vide) pour représenter la séquence et les
+   * valeurs de l'ancien tableau d'octets y seront recopiées. Il est
+   * donc judicieux de réserver suffisament d'espace plutôt que de
+   * délaisser la gestion de la mémoire à l'instance (pour des raisons
+   * de performances).
+   *
    * \param nucl Le nucléotide à ajouter.
    */
   void push_back(char nucl);
+
+  /**
+   * Réserve suffisament de place pour stocker le nombre demandé de
+   * nucléotides.
+   *
+   * Si la capacité actuelle est supérieure ou égale à la réserve
+   * demandée, il ne se passe rien.
+   *
+   * \param n Le nombre de nucléotides qui peuvent être ajoutés avec
+   * la méthode push_back() sans avoir besoin d'allouer de la mémoire
+   * supplémentaire.
+   *
+   * \see capacity()
+   */
+  void reserve(size_t n);
+
+  /**
+   * Renvoie la capacité de stockage en nombre de nucléotides.
+   *
+   * \return Cette méthode renvoie le nombre de nucléotides que le
+   * tableau d'octet est capable de représenter.
+   *
+   * \see reserve()
+   */
+  size_t capacity() const;
 
 };
 

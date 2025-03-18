@@ -39,6 +39,7 @@
 
 #include "encoded_sequence.h"
 
+#include <cassert>
 #include <cstdlib>
 
 using namespace std;
@@ -198,5 +199,12 @@ void EncodedSequence::set(size_t p, char nucl) {
 }
 
 void EncodedSequence::push_back(char nucl) {
+  assert(length() <= capacity());
+  if (capacity() == length()) {
+    reserve(empty() ? 1 : 2 * length());
+  }
+  assert(length() < capacity());
+  set(nucl, _n);
+  ++_n;
 }
 
