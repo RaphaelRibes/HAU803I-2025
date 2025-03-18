@@ -95,6 +95,28 @@ bool EncodedSequence::empty() const {
 }
 
 char EncodedSequence::at(size_t p) const {
+  if (p >= _n) return '\0';
+  /*
+   * Pour rappel, un octet 'b7 b6 b5 b4 b3 b2 b1 b0' est utilisé pour coder 4 nucléotides:
+   * - Le nucléotide à la position 0 est représenté par les bits 'b7 b6' ;
+   * - Le nucléotide à la position 1 est représenté par les bits 'b5 b4' ;
+   * - Le nucléotide à la position 2 est représenté par les bits 'b3 b2' ;
+   * - Le nucléotide à la position 3 est représenté par les bits 'b1 b0'.
+   */
+
+  size_t num_byte = _getByte(p); // L'indice de l'octet concerné par la position p
+  uint8_t byte = _data[num_byte]; // L'octet à lire (ce n'est pas nécessiare mais cela rend le code plus lisible).
+
+  size_t pos_in_byte = _getPositionInByte(p); // La position dans l'octet de la position p
+
+  /*
+   * Pour accéder aux bits à lire il faut donc appliquer un décalage
+   * de bits vers la droite de deux fois le complément à 3 de la
+   * position.
+   */
+  size_t shift = (2 * (3 - pos_in_byte)); // Le décalage à appliquer pour positionner les deux bits à droite
+
+  return (byte >> shift) & 3; // On masque l'octet pour isoler les deux dernier bits (car 3 se code 00000011 en binaire sur un octet)
 }
 
 size_t EncodedSequence::length() const {
