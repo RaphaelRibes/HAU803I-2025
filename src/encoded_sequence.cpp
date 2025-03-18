@@ -124,6 +124,77 @@ size_t EncodedSequence::length() const {
 }
 
 void EncodedSequence::set(size_t p, char nucl) {
+  if (p >= _n) {
+    cerr << "La position demandée n'existe pas" << endl;
+    return;
+  }
+
+  /*
+   * Pour rappel, un octet 'b7 b6 b5 b4 b3 b2 b1 b0' est utilisé pour coder 4 nucléotides:
+   * - Le nucléotide à la position 0 est représenté par les bits 'b7 b6' ;
+   * - Le nucléotide à la position 1 est représenté par les bits 'b5 b4' ;
+   * - Le nucléotide à la position 2 est représenté par les bits 'b3 b2' ;
+   * - Le nucléotide à la position 3 est représenté par les bits 'b1 b0'.
+   */
+
+  size_t num_byte = _getByte(p); // L'indice de l'octet concerné par la position p
+  uint8_t &byte = _data[num_byte]; // Une référence sur l'octet à lire (ce n'est pas nécessiare mais cela rend le code plus lisible).
+  /*
+   * Contrairement à la méthode at() où l'on se contentait d'une
+   * copie, ici il faut bel et bien passer par une référence pour
+   * modifier l'octet. L'autre solution est de manipuler directement
+   * _data[num_byte].
+   */
+
+  size_t pos_in_byte = _getPositionInByte(p); // La position dans l'octet de la position p
+
+  /*
+   * Pour accéder aux bits à modifier il faut d'abord les "effacer"
+   * (les mettre à 0).
+   *
+   * Pour effacer les bits il faut donc appliquer l'opérateur binaire
+   * de conjonction (`&`) entre l'octet à modifier et un masque de la
+   * forme 1..1001..1, où les 0 doivent être alignés sur les deux bits
+   * à effacer.
+   *
+   * Ce masque va s'obtenir en deux étapes, tout d'abord le masque
+   * 0..0110..0 va être calculé, puis les bits de ce masque seront
+   * inversés (via l'opérateur `~`).
+   *
+   * Le masque 0..0110..0 s'obtient en décalant les bits de la valeur
+   * 3 (00000011) de deux fois le complément à 3 de la position vers
+   * la gauche.
+   *
+   * Ainsi, si p = 1, alors les bits à effacer sont 'b5 b4'. Après
+   * décalage de 2 * (3 - 1) = 4 bits vers la gauche, la valeur 3
+   * (00000011) devient 00110000. Une fois inversée, cette valeur est
+   * donc 11001111. La conjonction binaire donne:
+   *     b7 b6 b5 b4 b3 b2 b1 b0
+   *   &  1  1  0  0  1  1  1  1
+   *   -------------------------
+   *     b7 b6  0  0 b3 b2 b1 b0
+   *
+   *
+   * Une fois les deux bits effacés, il faut maintenant écrire la
+   * nouvelle valeur à cette emplacment. Pour cela il suffit
+   * d'appliquer le même décalage à gauche de la valeur associée au
+   * nucléotide en paramètre et d'appliquer l'opérateur binaire de
+   * disjonction (`|`).
+   *
+   * En effet, le nucléotide à positionner sera nécessairement codé
+   * sous la forme 000000xy. En décalant les bits vers la gauche, on
+   * obtient la valeur 0..0xy0..0 qu'il suffit d'"écrire".
+   *
+   * En reprenant l'exemple précédent (avec p = 2 et donc un décalage de 4 bits vers la gauche), 000000xy devient 00xy0000:
+   *     b7 b6  0  0 b3 b2 b1 b0
+   *   |  0  0  x  y  0  0  0  0
+   *   -------------------------
+   *     b7 b6  x  y b3 b2 b1 b0
+   */
+  size_t shift = (2 * (3 - pos_in_byte)); // Le décalage à appliquer pour accéder aux deux bits à modifier.
+  uint8_t mask = ~(3 << shift); // Le masque à appliquer pour effacer les deux bits
+  uint8_t value = _charToNucleotide(nucl) << shift; // La valeur  masque à appliquer pour effacer les deux bits
+  byte = (byte & mask) | value; // On efface puis on écrit la nouvelle valeur.
 }
 
 void EncodedSequence::push_back(char nucl) {
