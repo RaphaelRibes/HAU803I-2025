@@ -51,8 +51,35 @@ class EncodedSequence {
 
 private:
 
-  uint8_t _charToNucleotide(char nucl);
-  char _nucleotideToChar(uint8_t nucl);
+  /**
+   * Conversion d'un nucléotide passé sous forme de caractère en valeur binaire.
+   *
+   * \note Il est conseillé en production d'initialiser la graine du
+   * générateur de nombre pseudo-aléatoires avec la foncton \c
+   * srandom() de la librairie \c cstdint.
+   *
+   * \param nucl Le nucléotide à convertir (accepte les majuscules et
+   * les minuscules).
+   *
+   * \return Cette méthode renvoie la représentation binaire du
+   * nucléotide passé en paramètre. Si le nucléotide passé en
+   * paramètre n'est pas valide (seuls A, C, G, T/U sont considérés
+   * comme valides) alors une valeur aléatoire est générée.
+   */
+  static uint8_t _charToNucleotide(char nucl);
+
+  /**
+   * Conversion d'un nucléotide passé sous sa forme binaire en
+   * caractère ASCII.
+   *
+   * \param nucl Le nucléotide à convertir.
+   *
+   * \return Cette méthode renvoie le caractère correspondant au
+   * nucléotide passé en paramètre. Si le nucléotide passé en
+   * paramètre n'est pas valide (seules les valeurs allant de 0 à 3
+   * sont reconnues) alors la=e caractère 'N' est renvoyé.
+   */
+  static char _nucleotideToChar(uint8_t nucl);
   
 public:
 
