@@ -117,7 +117,7 @@ char EncodedSequence::at(size_t p) const {
    */
   size_t shift = (2 * (3 - pos_in_byte)); // Le décalage à appliquer pour positionner les deux bits à droite
 
-  return (byte >> shift) & 3; // On masque l'octet pour isoler les deux dernier bits (car 3 se code 00000011 en binaire sur un octet)
+  return _nucleotideToChar((byte >> shift) & 3); // On masque l'octet pour isoler les deux dernier bits (car 3 se code 00000011 en binaire sur un octet)
 }
 
 size_t EncodedSequence::length() const {
