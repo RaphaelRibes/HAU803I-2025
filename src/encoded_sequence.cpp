@@ -220,3 +220,11 @@ void EncodedSequence::reserve(size_t n) {
 size_t EncodedSequence::capacity() const {
   return _capacity * 4;
 }
+
+char EncodedSequence::front() const {
+  return empty() ? '\0' : at(0);
+}
+
+char EncodedSequence::back() const {
+  return empty() ? '\0' : at(_n - 1);
+}

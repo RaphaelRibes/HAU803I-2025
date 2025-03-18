@@ -1,3 +1,131 @@
+2025-03-18  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/encodage_binaire.cpp, src/encoded_sequence.cpp,
+	src/encoded_sequence.h:
+	Ajout des méthodes front() et back() permettant d'accéder aux premier et dernier nucléotides de la séquence.
+	Ajout de vérifications dans le programme de test.
+	
+	
+2025-03-18  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/encoded_sequence.cpp:
+	Correction d'un second (double) bug.
+	La méthode set prend en premier argument la position et non le nucléotide (j'avais inversé les paramètres lors de l'appel).
+	D'autre part, pour ajouter un caractère à la fin, la méthode set() s'assure que le caractère existe déjà, ce qui n'est pas le cas ici.
+	Il faut donc tout d'abord augemnter la taille de la séquence et ensuite modifier ce nouveau dernier caractère.
+	
+	
+2025-03-18  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/encoded_sequence.cpp:
+	Correction d'un [premier] bug (même les enseignants font des erreurs).
+	La méthode at retourne le caractère correspondant à l'encodage et non l'encodage lui-même.
+	
+	
+2025-03-18  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/encoded_sequence.h:
+	Ajout de la possibilité de créer une séquence encodée sans séquence initiale (donc une séquence vide).
+	
+	
+2025-03-18  DoccY <alban.mancheron@lirmm.fr>
+
+	* .gitignore, src/Makefile:
+	Le type uint8_t n'est disponible qu'à partir de la norme C++11.
+	Deux solutions, soit remplacer toutes les occurrences de `uint8_t` par `unsigned char`, soit accepter d'utiliser la norme de 2011 (ce n'est pas délirant en 2025 car tous les compilateurs de moins de 10 ans supportent cette norme).
+	
+	
+2025-03-18  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/encoded_sequence.cpp:
+	Ajout de la méthode de réservation. Rien de bien complexe (pour le moment).
+	
+	
+2025-03-18  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/encoded_sequence.cpp:
+	À raison de 4 nucléotides par octet, la réserve disponible est facile à calculer.
+	
+	
+2025-03-18  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/encoded_sequence.cpp, src/encoded_sequence.h:
+	Ajout de l'implémentation de la méthode `push_back()` de la classe `EncodedSequence`.
+	Ajouter un nucléotide en fin de séquence revient à positionner le nuclétide "après" la dernière position à la valeur demandée et à mettre à jour la longueur de la séquence.
+	Bien évidemment, si le tableau d'octet n'est pas suffisament grand pour accueillir ce nouveau nucléotide, il faut au préalable réserver davantage de place.
+	Nous avons donc besoin d'une méthode pour faire cette réservation et d'une méthode récupérer la taille de la réserve actuelle.
+	
+	
+2025-03-18  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/encoded_sequence.cpp:
+	Ajout de l'implémentation de la méthode `set()`.
+	Comme pour la méthode `at()`, les explications sont dans les commentaires du code.
+	
+	
+2025-03-18  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/encoded_sequence.cpp:
+	Implémentation de la méthode permettant de lire un nucléotide à une position donnée.
+	L'explication est fournie dans les commentaires du code.
+	
+	
+2025-03-18  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/encoded_sequence.cpp:
+	Renommage des fonctions cachées pour éviter un franglais pas terrible.
+	
+	
+2025-03-18  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/encoded_sequence.cpp, src/encoded_sequence.h:
+	Il est possible de factoriser un peu le code précédent (cela nécessite de réordonner les attributs).
+	
+	
+2025-03-18  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/encoded_sequence.cpp:
+	Créer une séquence encodée revient à allouer suffisamment d'octets pour encoder la séquence passée en paramètre.
+	- Si cette séquence est vide, il n'y a pas besoin d'octets, donc la pointeur `_data` est initialisé à `NULL`, et les attributs `_capacity` et `_n` sont mis à 0.
+	- Si la séquence n'est pas vide, alors l'attribut `_n` est égal à la longueur de la séquence.
+	  Le nombre d'octets nécessaires est donc le numéro de l'octet où sera stocké le dernier nucléotide.
+	  Ce dernier nucléotide est donc à l'indice `_n - 1`. La fonction cachée `getOctet(_n - 1)` revnoie donc l'indice du dernier octet qui doit exister.
+	  Il suffit donc d'ajouter 1 pour avoir le nombre d'octets (puisque la numéroration commence à 0).
+	Ensuite, il suffit d'ajouter chaque nucléotide à sa position en utilisant la méthode `set()`.
+	
+	
+2025-03-18  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/encoded_sequence.cpp:
+	Afficher une séquence encodée revient à afficher ses nucléotides les uns après les autres.
+	
+	
+2025-03-18  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/encoded_sequence.cpp:
+	Les méthodes (accesseurs) `length()` et `empty()` sont trivialles.
+	
+	
+2025-03-18  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/encoded_sequence.h:
+	Conceptuellement, une séquence encodée est un tableau d'octets (attribut `_data`)
+	de taille `_capacity`, capable de représenter `_n` nucléotides.
+	
+	
+2025-03-18  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/encoded_sequence.h:
+	Les méthodes _nucleotideToChar() et _charToNucleotide() sont des méthodes statiques.
+	Ajout de leur documentation.
+	
+	
+2025-03-18  DoccY <alban.mancheron@lirmm.fr>
+
+	* src/encoded_sequence.cpp:
+	Ajout des méthodes (vides) de la classe EncodedSequence.
+	
+	
 2025-03-17  DoccY <alban.mancheron@lirmm.fr>
 
 	* src/Makefile, src/encodage_binaire.cpp, src/encoded_sequence.cpp,

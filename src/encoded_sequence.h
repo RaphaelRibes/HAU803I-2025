@@ -191,6 +191,22 @@ public:
    */
   size_t capacity() const;
 
+  /**
+   * Renvoie le premier nucléotide de la séquence.
+   *
+   * \param Cette méthode renvoie le premier nucléotide de la séquence
+   * ou le caractère nul si la séquence est vide.
+   */
+  char front() const;
+
+  /**
+   * Renvoie le dernier nucléotide de la séquence.
+   *
+   * \param Cette méthode renvoie le dernier nucléotide de la séquence
+   * ou le caractère nul si la séquence est vide.
+   */
+  char back() const;
+
 };
 
 #endif

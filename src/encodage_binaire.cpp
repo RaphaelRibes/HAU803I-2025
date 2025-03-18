@@ -39,6 +39,7 @@
 
 #include "encoded_sequence.h"
 
+#include <cassert>
 #include <list>
 #include <string>
 
@@ -59,20 +60,36 @@ int main(int argc, char **argv) {
   for (list<string>::const_iterator it = l.begin();
        it != l.end();
        ++it) {
+
     EncodedSequence es = *it;
+
     cout << "Encodage de la séquence '" << *it << "'" << endl
          << " - vide ou pas vide: " << es.empty() << " (" << it->empty() << " attendu)" << endl
          << " - longueur: " << es.length() << " (" << it->length() << " attendu)" << endl
-         << " - premier caractère: '" << es.at(0) << " ('" << it->at(0) << "' attendu)" << endl
+         << " - premier caractère: '" << es.front() << " ('" << it->front() << "' attendu)" << endl
          << " séquence complète: '";
     es.print();
     cout << "'" << endl;
+    assert(es.empty() == it->empty());
+    assert(es.length() == it->length());
+    for(size_t i = 0; i < es.length(); ++i) {
+      assert(es.at(i) == toupper(it->at(i)));
+    }
+
     cout << "Modifications de la séquence:" << endl;
     es.set(0, 'G');
     cout << "Changement du premier caractère en 'G' => '" << es.at(0) << "'" << endl
-         << "Ajout du caractère 'T' à la fin => '";
+         << "La séquence est maintenant '";
+    es.print();
+    cout << "'" << endl;
+    assert(es.at(0) == 'G');
+    cout << "Ajout du caractère 'T' à la fin => '";
     es.push_back('T');
-    cout << es.at(es.length() - 1) << "'" << endl;
+    cout << es.back() << "'" << endl
+         << "La séquence est finalement '";
+    es.print();
+    cout << "'" << endl;
+    assert(es.back() == 'T');
   }
 
   cout << "That's All, Folks!!!" << endl;
