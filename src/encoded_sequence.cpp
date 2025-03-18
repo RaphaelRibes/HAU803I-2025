@@ -43,11 +43,11 @@
 
 using namespace std;
 
-static size_t _getOctet(size_t pos) {
+static size_t _getByte(size_t pos) {
   return pos / 4;
 }
 
-static size_t _getPositionInOctet(size_t pos) {
+static size_t _getPositionInByte(size_t pos) {
   return pos % 4;
 }
 
@@ -77,7 +77,7 @@ char EncodedSequence::_nucleotideToChar(uint8_t nucl) {
 
 EncodedSequence::EncodedSequence(const std::string &sequence):
   _n(sequence.length()),
-  _capacity(_n ? _getOctet(_n - 1) + 1 : 0),
+  _capacity(_n ? _getByte(_n - 1) + 1 : 0),
   _data(new uint8_t[_capacity]) {
   for (size_t i = 0; i < _n; ++i) {
     set(i, sequence[i]);
