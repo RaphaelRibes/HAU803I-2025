@@ -208,6 +208,15 @@ void EncodedSequence::push_back(char nucl) {
   ++_n;
 }
 
+void EncodedSequence::reserve(size_t n) {
+  if (n <= capacity()) return;
+  uint8_t *new_data = new uint8_t[n];
+  for (size_t i = 0; i < _capacity; ++i) {
+    new_data[i] = _data[i];
+  }
+  _capacity = _getByte(n - 1) + 1;
+}
+
 size_t EncodedSequence::capacity() const {
   return _capacity * 4;
 }
