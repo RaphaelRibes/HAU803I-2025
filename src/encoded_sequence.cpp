@@ -204,8 +204,8 @@ void EncodedSequence::push_back(char nucl) {
     reserve(empty() ? 1 : 2 * length());
   }
   assert(length() < capacity());
-  set(nucl, _n);
   ++_n;
+  set(_n - 1, nucl);
 }
 
 void EncodedSequence::reserve(size_t n) {
