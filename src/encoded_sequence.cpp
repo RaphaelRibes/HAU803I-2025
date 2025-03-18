@@ -75,7 +75,18 @@ char EncodedSequence::_nucleotideToChar(uint8_t nucl) {
                 : 'N'))));
 }
 
-EncodedSequence::EncodedSequence(const std::string &sequence) {
+EncodedSequence::EncodedSequence(const std::string &sequence):
+  _data(NULL),
+  _capacity(0),
+  _n(0) {
+  if (!sequence.empty()) {
+    _n = sequence.length();
+    _capacity = _getOctet(_n - 1) + 1;
+    _data = new uint8_t[_capacity];
+    for (size_t i = 0; i < _n; ++i) {
+      set(i, sequence[i]);
+    }
+  }
 }
 
 void EncodedSequence::print(std::ostream &os) const {
