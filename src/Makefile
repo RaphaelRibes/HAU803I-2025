@@ -46,7 +46,7 @@
 CXX = g++
 
 # Options de compilation
-CXXFLAGS = -Wall -Wextra -ansi -pedantic
+CXXFLAGS = -Wall -Wextra -ansi -pedantic -std=c++11
 
 # Options pour l'édition des liens
 LDFLAGS = 

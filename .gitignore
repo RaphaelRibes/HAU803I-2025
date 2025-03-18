@@ -1,5 +1,6 @@
 src/mon_prog
 src/table_suffixes
+src/encodage_binaire
 src/*.o
 src/.dep
 */ChangeLog
