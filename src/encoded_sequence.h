@@ -104,7 +104,7 @@ public:
    *
    * \param sequence La séquence à encoder.
    */
-  EncodedSequence(const std::string &sequence);
+  EncodedSequence(const std::string &sequence = "");
 
   /**
    * Affiche la séquence encodée.
