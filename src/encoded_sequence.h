@@ -52,9 +52,9 @@ class EncodedSequence {
 private:
 
   /**
-   * Tableau d'octets contenant la séquence encodée.
+   * Nombre de nucléotides de la séquence.
    */
-  uint8_t *_data;
+  size_t _n;
 
   /**
    * Capacité (taille) du tableau d'octet contenant la séquence
@@ -63,9 +63,9 @@ private:
   size_t _capacity;
 
   /**
-   * Nombre de nucléotides de la séquence.
+   * Tableau d'octets contenant la séquence encodée.
    */
-  size_t _n;
+  uint8_t *_data;
 
   /**
    * Conversion d'un nucléotide passé sous forme de caractère en valeur binaire.
