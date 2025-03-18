@@ -82,12 +82,14 @@ void EncodedSequence::print(std::ostream &os = std::cout) const {
 }
 
 bool EncodedSequence::empty() const {
+  return _n == 0;
 }
 
 char EncodedSequence::at(size_t p) const {
 }
 
 size_t EncodedSequence::length() const {
+  return _n;
 }
 
 void EncodedSequence::set(size_t p, char nucl) {
