@@ -107,6 +107,18 @@ public:
   EncodedSequence(const std::string &sequence = "");
 
   /**
+   * Construit une séquence encodée à partir d'une séquence encodée.
+   *
+   * \param La séquence encodée à copier.
+   */
+  EncodedSequence(const EncodedSequence &es);
+
+  /**
+   * Destructeur de l'instance courante.
+   */
+  ~EncodedSequence();
+
+  /**
    * Affiche la séquence encodée.
    *
    * \param os Le flux sur lequel afficher la séquence (std::cout par

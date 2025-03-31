@@ -85,6 +85,21 @@ EncodedSequence::EncodedSequence(const std::string &sequence):
   }
 }
 
+EncodedSequence::EncodedSequence(const EncodedSequence &es):
+  _n(es._n),
+  _capacity(es._capacity),
+  _data(new uint8_t[_capacity]) {
+  for (size_t i = 0; i < _capacity; ++i) {
+    _data[i] = es._data[i];
+  }
+}
+
+EncodedSequence::~EncodedSequence() {
+  if (_data) {
+    delete [] _data;
+  }
+}
+
 void EncodedSequence::print(std::ostream &os) const {
   for (size_t i = 0; i < _n; ++i) {
     os << at(i);
