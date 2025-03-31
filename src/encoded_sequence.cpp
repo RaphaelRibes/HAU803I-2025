@@ -101,17 +101,19 @@ EncodedSequence::~EncodedSequence() {
 }
 
 EncodedSequence &EncodedSequence::operator=(const EncodedSequence &es) {
-  if (capacity() < es.length()) {
-    delete [] _data;
-    _data = NULL;
-    _capacity = 0;
-    _n = 0;
-    reserve(es.length());
-  }
-  _n = es._n;
-  size_t n = _getByte(_n - 1) + 1;
-  for (size_t i = 0; i < n; ++i) {
-    _data[i] = es._data[i];
+  if (this != &es) {
+    if (capacity() < es.length()) {
+      delete [] _data;
+      _data = NULL;
+      _capacity = 0;
+      _n = 0;
+      reserve(es.length());
+    }
+    _n = es._n;
+    size_t n = _getByte(_n - 1) + 1;
+    for (size_t i = 0; i < n; ++i) {
+      _data[i] = es._data[i];
+    }
   }
   return *this;
 }

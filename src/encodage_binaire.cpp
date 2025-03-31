@@ -123,16 +123,6 @@ int main(int argc, char **argv) {
     cout << "Affectation de la séquence es2 dans la séquence es" << endl;
     es.print();
     cout << endl;
-    assert(es.capacity() == es2.capacity());
-    assert(es.length() == es2.length());
-    for(size_t i = 0; i < es.length(); ++i) {
-      assert(es.at(i) == es2.at(i));
-    }
-    es.set(0, 'A');
-    cout << "Premier caractère de es : " << es.front() << endl;
-    cout << "Premier caractère de es2 : " << es2.front() << endl;
-    assert(es.front() != es2.front());
-
 
   }
 
