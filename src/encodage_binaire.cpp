@@ -90,6 +90,21 @@ int main(int argc, char **argv) {
     es.print();
     cout << "'" << endl;
     assert(es.back() == 'T');
+
+    EncodedSequence es2 = es;
+    cout << "Copie de la séquence es dans es2" << endl;
+    es2.print();
+    cout << endl;
+    assert(es.capacity() == es2.capacity());
+    assert(es.length() == es2.length());
+    for(size_t i = 0; i < es.length(); ++i) {
+      assert(es.at(i) == es2.at(i));
+    }
+    es2.set(0, 'T');
+    cout << "Premier caractère de es2 : " << es2.front() << endl;
+    cout << "Premier caractère de es : " << es.front() << endl;
+    assert(es.front() != es2.front());
+
   }
 
   cout << "That's All, Folks!!!" << endl;
