@@ -109,7 +109,7 @@ public:
   /**
    * Construit une séquence encodée à partir d'une séquence encodée.
    *
-   * \param La séquence encodée à copier.
+   * \param es La séquence encodée à copier.
    */
   EncodedSequence(const EncodedSequence &es);
 
@@ -117,6 +117,15 @@ public:
    * Destructeur de l'instance courante.
    */
   ~EncodedSequence();
+
+  /**
+   * Affecte une séquence encodée dans la séquence encodée courante.
+   *
+   * \param es La séquence encodée à affecter.
+   *
+   * \return Renvoie la séquence courante modifiée.
+   */
+  EncodedSequence &operator=(const EncodedSequence &es);
 
   /**
    * Affiche la séquence encodée.
