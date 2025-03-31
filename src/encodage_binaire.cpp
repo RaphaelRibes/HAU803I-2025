@@ -73,7 +73,7 @@ int main(int argc, char **argv) {
     assert(es.empty() == it->empty());
     assert(es.length() == it->length());
     for(size_t i = 0; i < es.length(); ++i) {
-      assert(es.at(i) == toupper(it->at(i)));
+      assert(es[i] == toupper(it->at(i)));
     }
 
     cout << "Modifications de la séquence:" << endl;
@@ -82,7 +82,7 @@ int main(int argc, char **argv) {
          << "La séquence est maintenant '";
     es.print();
     cout << "'" << endl;
-    assert(es.at(0) == 'G');
+    assert(es[0] == 'G');
     cout << "Ajout du caractère 'T' à la fin => '";
     es.push_back('T');
     cout << es.back() << "'" << endl
@@ -98,7 +98,7 @@ int main(int argc, char **argv) {
     assert(es.capacity() == es2.capacity());
     assert(es.length() == es2.length());
     for(size_t i = 0; i < es.length(); ++i) {
-      assert(es.at(i) == es2.at(i));
+      assert(es[i] == es2.at(i));
     }
     es2.set(0, 'T');
     cout << "Premier caractère de es2 : " << es2.front() << endl;
@@ -112,7 +112,7 @@ int main(int argc, char **argv) {
     assert(es.capacity() == es2.capacity());
     assert(es.length() == es2.length());
     for(size_t i = 0; i < es.length(); ++i) {
-      assert(es.at(i) == es2.at(i));
+      assert(es[i] == es2.at(i));
     }
     es.set(0, 'A');
     cout << "Premier caractère de es : " << es.front() << endl;

@@ -155,6 +155,19 @@ public:
   char at(size_t p) const;
 
   /**
+   * Renvoie le caractère à la position donnée.
+   *
+   * \note Cette méthode est un raccourci de la méthode at().
+   *
+   * \param p La position
+   *
+   * \return retourne le caractère ASCII correspondant à la position
+   * demandée. Renvoie le caractère nul si la position n'est pas
+   * définie.
+   */
+  char operator[](size_t p) const;
+
+  /**
    * Renvoie la longueur de la séquence courante.
    *
    * \return Cette méthode renvoie la longueur de la séquence

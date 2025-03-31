@@ -153,6 +153,10 @@ char EncodedSequence::at(size_t p) const {
   return _nucleotideToChar((byte >> shift) & 3); // On masque l'octet pour isoler les deux dernier bits (car 3 se code 00000011 en binaire sur un octet)
 }
 
+char EncodedSequence::operator[](size_t p) const {
+  return at(p);
+}
+
 size_t EncodedSequence::length() const {
   return _n;
 }
