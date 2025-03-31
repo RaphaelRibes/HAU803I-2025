@@ -67,9 +67,9 @@ int main(int argc, char **argv) {
          << " - vide ou pas vide: " << es.empty() << " (" << it->empty() << " attendu)" << endl
          << " - longueur: " << es.length() << " (" << it->length() << " attendu)" << endl
          << " - premier caractère: '" << es.front() << " ('" << it->front() << "' attendu)" << endl
-         << " séquence complète: '";
-    es.print();
-    cout << "'" << endl;
+         << " séquence complète: '"
+         << es
+         << "'" << endl;
     assert(es.empty() == it->empty());
     assert(es.length() == it->length());
     for(size_t i = 0; i < es.length(); ++i) {
@@ -79,22 +79,21 @@ int main(int argc, char **argv) {
     cout << "Modifications de la séquence:" << endl;
     es.set(0, 'G');
     cout << "Changement du premier caractère en 'G' => '" << es.at(0) << "'" << endl
-         << "La séquence est maintenant '";
-    es.print();
-    cout << "'" << endl;
+         << "La séquence est maintenant '"
+         << es
+         << "'" << endl;
     assert(es[0] == 'G');
     cout << "Ajout du caractère 'T' à la fin => '";
     es.push_back('T');
     cout << es.back() << "'" << endl
-         << "La séquence est finalement '";
-    es.print();
-    cout << "'" << endl;
+         << "La séquence est finalement '"
+         << es
+         << "'" << endl;
     assert(es.back() == 'T');
 
     EncodedSequence es2 = es;
-    cout << "Copie de la séquence es dans es2" << endl;
-    es2.print();
-    cout << endl;
+    cout << "Copie de la séquence es dans es2" << endl
+         << es2 << endl;
     assert(es.capacity() == es2.capacity());
     assert(es.length() == es2.length());
     for(size_t i = 0; i < es.length(); ++i) {
@@ -106,9 +105,8 @@ int main(int argc, char **argv) {
     assert(es.front() != es2.front());
 
     es = es2;
-    cout << "Affectation de la séquence es2 dans la séquence es" << endl;
-    es.print();
-    cout << endl;
+    cout << "Affectation de la séquence es2 dans la séquence es" << endl
+         << es << endl;
     assert(es.capacity() == es2.capacity());
     assert(es.length() == es2.length());
     for(size_t i = 0; i < es.length(); ++i) {
@@ -120,9 +118,8 @@ int main(int argc, char **argv) {
     assert(es.front() != es2.front());
 
     es2 = es2;
-    cout << "Affectation de la séquence es2 dans la séquence es" << endl;
-    es.print();
-    cout << endl;
+    cout << "Affectation de la séquence es2 dans la séquence es" << endl
+         << es << endl;
 
   }
 

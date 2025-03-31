@@ -265,3 +265,8 @@ char EncodedSequence::front() const {
 char EncodedSequence::back() const {
   return empty() ? '\0' : at(_n - 1);
 }
+
+ostream &operator<<(ostream &os, const EncodedSequence &es) {
+  es.print(os);
+  return os;
+}

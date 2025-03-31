@@ -243,6 +243,8 @@ public:
 
 };
 
+std::ostream &operator<<(std::ostream &os, const EncodedSequence &es);
+
 #endif
 
 // Local Variables:
