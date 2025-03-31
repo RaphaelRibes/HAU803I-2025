@@ -45,11 +45,11 @@
 using namespace std;
 
 static size_t _getByte(size_t pos) {
-  return pos / 4;
+  return pos >> 2; /* == pos / 4 */
 }
 
 static size_t _getPositionInByte(size_t pos) {
-  return pos % 4;
+  return pos & 3; /* == pos % 4 */;
 }
 
 uint8_t EncodedSequence::_charToNucleotide(char nucl) {
@@ -201,7 +201,7 @@ void EncodedSequence::set(size_t p, char nucl) {
 void EncodedSequence::push_back(char nucl) {
   assert(length() <= capacity());
   if (capacity() == length()) {
-    reserve(empty() ? 1 : 2 * length());
+    reserve(empty() ? 1 : 2 * capacity());
   }
   assert(length() < capacity());
   ++_n;
@@ -218,7 +218,7 @@ void EncodedSequence::reserve(size_t n) {
 }
 
 size_t EncodedSequence::capacity() const {
-  return _capacity * 4;
+  return _capacity << 2; /* == _capacity * 4 */
 }
 
 char EncodedSequence::front() const {
