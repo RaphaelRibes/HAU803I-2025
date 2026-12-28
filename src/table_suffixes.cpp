@@ -58,7 +58,7 @@ int main(int argc, char **argv) {
        ++it) {
     SuffixArray s(*it);
     s.print();
-    const char *patterns[] = { "OU", "DO", "UD", "NO", NULL };
+    const char *patterns[] = { "OU", "DO", "UD", "NO", "ROU", NULL };
     for (const char **f_ptr = patterns; *f_ptr; ++f_ptr) {
       cout << "Recherche du mot '" << *f_ptr << "':" << endl
            << "- " << (s.hasFactor(*f_ptr) ? "présent" : "absent") << endl
